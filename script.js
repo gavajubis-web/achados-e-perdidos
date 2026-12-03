@@ -59,21 +59,15 @@ window.voltarInicio = function () {
    MENSAGENS
    ========================================================= */
 
-function mostrarMensagem(
-    titulo,
-    mensagem,
-    tipo = "sucesso"
-) {
-    const container =
-        document.getElementById("toastContainer");
+function mostrarMensagem(titulo, mensagem, tipo = "sucesso") {
+    const container = document.getElementById("toastContainer");
 
     if (!container) {
         alert(`${titulo}\n\n${mensagem}`);
         return;
     }
 
-    const toast =
-        document.createElement("div");
+    const toast = document.createElement("div");
 
     toast.className =
         `toast ${tipo === "erro" ? "erro" : ""}`;
@@ -91,9 +85,7 @@ function mostrarMensagem(
         toast.style.opacity = "0";
         toast.style.transform = "translateX(20px)";
 
-        setTimeout(() => {
-            toast.remove();
-        }, 250);
+        setTimeout(() => toast.remove(), 250);
     }, 3500);
 }
 
@@ -108,13 +100,9 @@ async function obterPerfil() {
         error: erroUsuario
     } = await supabase.auth.getUser();
 
-    if (erroUsuario) {
-        throw erroUsuario;
-    }
+    if (erroUsuario) throw erroUsuario;
 
-    if (!user) {
-        return null;
-    }
+    if (!user) return null;
 
     const {
         data: perfil,
@@ -125,14 +113,9 @@ async function obterPerfil() {
         .eq("id", user.id)
         .single();
 
-    if (error) {
-        throw error;
-    }
+    if (error) throw error;
 
-    return {
-        user,
-        perfil
-    };
+    return { user, perfil };
 }
 
 window.obterPerfil = obterPerfil;
@@ -142,30 +125,20 @@ window.obterPerfil = obterPerfil;
    LOGIN
    ========================================================= */
 
-window.fazerLogin = async function (
-    email,
-    senha
-) {
+window.fazerLogin = async function (email, senha) {
     try {
-        const {
-            error
-        } = await supabase.auth.signInWithPassword({
+        const { error } = await supabase.auth.signInWithPassword({
             email: email.trim().toLowerCase(),
             password: senha
         });
 
-        if (error) {
-            throw error;
-        }
+        if (error) throw error;
 
         const dados = await obterPerfil();
 
         if (!dados || !dados.perfil) {
             await supabase.auth.signOut();
-
-            throw new Error(
-                "Não foi possível localizar seu perfil."
-            );
+            throw new Error("Não foi possível localizar seu perfil.");
         }
 
         const { perfil } = dados;
@@ -179,30 +152,21 @@ window.fazerLogin = async function (
                 );
             }
 
-            throw new Error(
-                "Seu acesso não está autorizado."
-            );
+            throw new Error("Seu acesso não está autorizado.");
         }
 
         if (perfil.tipo === "coordenacao") {
-            window.location.href =
-                "painel-coordenacao.html";
-
+            window.location.href = "painel-coordenacao.html";
             return;
         }
 
         if (perfil.tipo === "aluno") {
-            window.location.href =
-                "menu.html";
-
+            window.location.href = "menu.html";
             return;
         }
 
         await supabase.auth.signOut();
-
-        throw new Error(
-            "Tipo de usuário não reconhecido."
-        );
+        throw new Error("Tipo de usuário não reconhecido.");
 
     } catch (error) {
         console.error("Erro no login:", error);
@@ -220,19 +184,11 @@ window.fazerLogin = async function (
    CADASTRO DE ALUNO
    ========================================================= */
 
-window.cadastrarAluno = async function (
-    email,
-    senha
-) {
+window.cadastrarAluno = async function (email, senha) {
     try {
-        const emailAluno =
-            email.trim().toLowerCase();
+        const emailAluno = email.trim().toLowerCase();
 
-        if (
-            !emailAluno.endsWith(
-                "@aluno.educacao.sp.gov.br"
-            )
-        ) {
+        if (!emailAluno.endsWith("@aluno.educacao.sp.gov.br")) {
             throw new Error(
                 "Utilize seu e-mail institucional de aluno."
             );
@@ -244,10 +200,7 @@ window.cadastrarAluno = async function (
             );
         }
 
-        const {
-            data,
-            error
-        } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
             email: emailAluno,
             password: senha,
             options: {
@@ -256,9 +209,7 @@ window.cadastrarAluno = async function (
             }
         });
 
-        if (error) {
-            throw error;
-        }
+        if (error) throw error;
 
         if (data.session) {
             await supabase.auth.signOut();
@@ -286,17 +237,10 @@ window.cadastrarAluno = async function (
    ========================================================= */
 
 window.sair = async function () {
-    const {
-        error
-    } = await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut();
 
     if (error) {
-        mostrarMensagem(
-            "Erro ao sair",
-            error.message,
-            "erro"
-        );
-
+        mostrarMensagem("Erro ao sair", error.message, "erro");
         return;
     }
 
@@ -309,22 +253,13 @@ window.sair = async function () {
    ========================================================= */
 
 function configurarPreview() {
-    const input =
-        document.getElementById("imagem");
-
+    const input = document.getElementById("imagem");
     const previewContainer =
         document.getElementById("previewContainer");
-
     const previewImagem =
         document.getElementById("previewImagem");
 
-    if (
-        !input ||
-        !previewContainer ||
-        !previewImagem
-    ) {
-        return;
-    }
+    if (!input || !previewContainer || !previewImagem) return;
 
     input.addEventListener("change", () => {
         const file = input.files[0];
@@ -347,7 +282,6 @@ function configurarPreview() {
         }
 
         const url = URL.createObjectURL(file);
-
         previewImagem.src = url;
         previewContainer.classList.add("ativo");
     });
@@ -361,21 +295,12 @@ function configurarPreview() {
 async function salvarObjeto(event) {
     event.preventDefault();
 
-    const objeto =
-        document.getElementById("objeto");
+    const objeto = document.getElementById("objeto");
+    const local = document.getElementById("local");
+    const imagem = document.getElementById("imagem");
+    const botao = document.getElementById("btnSalvar");
 
-    const local =
-        document.getElementById("local");
-
-    const imagem =
-        document.getElementById("imagem");
-
-    const botao =
-        document.getElementById("btnSalvar");
-
-    if (!objeto || !local || !imagem) {
-        return;
-    }
+    if (!objeto || !local || !imagem) return;
 
     const nomeObjeto = objeto.value.trim();
     const localEncontrado = local.value.trim();
@@ -387,7 +312,6 @@ async function salvarObjeto(event) {
             "Informe o nome do objeto.",
             "erro"
         );
-
         objeto.focus();
         return;
     }
@@ -398,7 +322,6 @@ async function salvarObjeto(event) {
             "Informe onde o objeto foi encontrado.",
             "erro"
         );
-
         local.focus();
         return;
     }
@@ -409,19 +332,15 @@ async function salvarObjeto(event) {
             "Adicione uma foto do objeto.",
             "erro"
         );
-
         return;
     }
 
-    const tamanhoMaximo = 5 * 1024 * 1024;
-
-    if (imagemFile.size > tamanhoMaximo) {
+    if (imagemFile.size > 5 * 1024 * 1024) {
         mostrarMensagem(
             "Imagem muito grande",
             "Escolha uma imagem de até 5 MB.",
             "erro"
         );
-
         return;
     }
 
@@ -439,68 +358,46 @@ async function salvarObjeto(event) {
                 .toString(36)
                 .substring(2)}-${imagemFile.name}`;
 
-        const caminhoArquivo =
-            `objetos/${nomeArquivo}`;
+        const caminhoArquivo = `objetos/${nomeArquivo}`;
 
-        const {
-            error: erroUpload
-        } = await supabase.storage
+        const { error: erroUpload } = await supabase.storage
             .from("imagens")
-            .upload(
-                caminhoArquivo,
-                imagemFile,
-                {
-                    contentType: imagemFile.type,
-                    upsert: false
-                }
-            );
+            .upload(caminhoArquivo, imagemFile, {
+                contentType: imagemFile.type,
+                upsert: false
+            });
 
-        if (erroUpload) {
-            throw erroUpload;
-        }
+        if (erroUpload) throw erroUpload;
 
-        const {
-            data: urlData
-        } = supabase.storage
+        const { data: urlData } = supabase.storage
             .from("imagens")
             .getPublicUrl(caminhoArquivo);
 
         const imagemUrl = urlData.publicUrl;
 
-        const {
-            error
-        } = await supabase
+        const { error } = await supabase
             .from("itens")
-            .insert([
-                {
-                    objeto: nomeObjeto,
-                    local: localEncontrado,
-                    imagem: imagemUrl
-                }
-            ]);
+            .insert({
+                objeto: nomeObjeto,
+                local: localEncontrado,
+                imagem: imagemUrl
+            });
 
-        if (error) {
-            throw error;
-        }
+        if (error) throw error;
 
         mostrarMensagem(
             "Objeto cadastrado!",
             "O objeto foi registrado com sucesso."
         );
 
-        const formulario =
-            document.getElementById("formObjeto");
+        const formulario = document.getElementById("formObjeto");
 
-        if (formulario) {
-            formulario.reset();
-        }
+        if (formulario) formulario.reset();
 
         const preview =
             document.getElementById("previewContainer");
 
-        if (preview) {
-            preview.classList.remove("ativo");
-        }
+        if (preview) preview.classList.remove("ativo");
 
         setTimeout(() => {
             window.location.href = "perdidos.html";
@@ -511,8 +408,7 @@ async function salvarObjeto(event) {
 
         mostrarMensagem(
             "Não foi possível salvar",
-            error.message ||
-            "Ocorreu um erro ao cadastrar o objeto.",
+            error.message || "Ocorreu um erro ao cadastrar o objeto.",
             "erro"
         );
 
@@ -531,9 +427,7 @@ async function salvarObjeto(event) {
 
 function escaparHTML(texto) {
     const div = document.createElement("div");
-
     div.textContent = texto ?? "";
-
     return div.innerHTML;
 }
 
@@ -543,12 +437,9 @@ function escaparHTML(texto) {
    ========================================================= */
 
 async function carregarItens() {
-    const container =
-        document.getElementById("lista");
+    const container = document.getElementById("lista");
 
-    if (!container) {
-        return;
-    }
+    if (!container) return;
 
     try {
         const {
@@ -556,49 +447,37 @@ async function carregarItens() {
             error: erroUsuario
         } = await supabase.auth.getUser();
 
-        if (erroUsuario) {
-            throw erroUsuario;
-        }
+        if (erroUsuario) throw erroUsuario;
 
-        usuarioAlunoId = user ? user.id : null;
+        usuarioAlunoId = user?.id || null;
         solicitacoesAluno = [];
 
         if (usuarioAlunoId) {
-            const {
-                data: solicitacoes,
-                error: erroSolicitacoes
-            } = await supabase
+            const { data, error } = await supabase
                 .from("solicitacoes")
                 .select("item_id, status, created_at")
                 .eq("aluno_id", usuarioAlunoId)
-                .order("created_at", {
-                    ascending: false
-                });
+                .order("created_at", { ascending: false });
 
-            if (erroSolicitacoes) {
-                throw erroSolicitacoes;
+            if (error) {
+                console.error(
+                    "Não foi possível consultar as solicitações:",
+                    error
+                );
+            } else {
+                solicitacoesAluno = data || [];
             }
-
-            solicitacoesAluno = solicitacoes || [];
         }
 
-        const {
-            data,
-            error
-        } = await supabase
+        const { data, error } = await supabase
             .from("itens")
             .select("*")
             .eq("status", "disponivel")
-            .order("id", {
-                ascending: false
-            });
+            .order("id", { ascending: false });
 
-        if (error) {
-            throw error;
-        }
+        if (error) throw error;
 
         itens = data || [];
-
         renderizarItens(itens);
 
     } catch (error) {
@@ -620,10 +499,7 @@ async function carregarItens() {
             document.getElementById("btnTentarNovamente");
 
         if (tentarNovamente) {
-            tentarNovamente.addEventListener(
-                "click",
-                carregarItens
-            );
+            tentarNovamente.addEventListener("click", carregarItens);
         }
     }
 }
@@ -634,27 +510,19 @@ async function carregarItens() {
    ========================================================= */
 
 function renderizarItens(lista) {
-    const container =
-        document.getElementById("lista");
-
+    const container = document.getElementById("lista");
     const resultadoInfo =
         document.getElementById("resultadoInfo");
 
-    if (!container) {
-        return;
-    }
+    if (!container) return;
 
     if (resultadoInfo) {
-        if (lista.length === 0) {
-            resultadoInfo.textContent =
-                "Nenhum objeto encontrado.";
-        } else if (lista.length === 1) {
-            resultadoInfo.textContent =
-                "1 objeto encontrado";
-        } else {
-            resultadoInfo.textContent =
-                `${lista.length} objetos encontrados`;
-        }
+        resultadoInfo.textContent =
+            lista.length === 0
+                ? "Nenhum objeto encontrado."
+                : lista.length === 1
+                    ? "1 objeto encontrado"
+                    : `${lista.length} objetos encontrados`;
     }
 
     if (lista.length === 0) {
@@ -668,7 +536,6 @@ function renderizarItens(lista) {
                 </p>
             </div>
         `;
-
         return;
     }
 
@@ -701,10 +568,8 @@ function renderizarItens(lista) {
         }
 
         if (solicitacao?.status === "aprovado") {
-            textoBotao =
-                "Aprovado! Retire na coordenação.";
-            textoStatus =
-                "Sua retirada foi aprovada.";
+            textoBotao = "Aprovado! Retire na coordenação.";
+            textoStatus = "Sua retirada foi aprovada.";
             classeStatus = "aprovado";
             botaoDesativado = true;
         }
@@ -722,9 +587,7 @@ function renderizarItens(lista) {
 
                 <div class="item-local">
                     <span>📍</span>
-                    <span>
-                        Encontrado em: ${local}
-                    </span>
+                    <span>Encontrado em: ${local}</span>
                 </div>
 
                 <button class="btn-item"
@@ -740,12 +603,12 @@ function renderizarItens(lista) {
             </div>
         `;
 
-        const botao =
-            card.querySelector(".btn-item");
+        const botao = card.querySelector(".btn-item");
 
         if (classeStatus === "pendente") {
             card.style.border = "2px solid #d97706";
             card.style.background = "#fff7ed";
+            card.style.borderRadius = "14px";
 
             botao.style.background = "#d97706";
             botao.style.color = "#ffffff";
@@ -754,6 +617,7 @@ function renderizarItens(lista) {
 
         if (classeStatus === "aprovado") {
             card.style.border = "2px solid #2f5d50";
+            card.style.borderRadius = "14px";
 
             botao.style.background = "#2f5d50";
             botao.style.color = "#ffffff";
@@ -779,16 +643,12 @@ function renderizarItens(lista) {
    ========================================================= */
 
 function configurarPesquisa() {
-    const pesquisa =
-        document.getElementById("pesquisa");
+    const pesquisa = document.getElementById("pesquisa");
 
-    if (!pesquisa) {
-        return;
-    }
+    if (!pesquisa) return;
 
     pesquisa.addEventListener("input", () => {
-        const termo =
-            pesquisa.value.trim().toLowerCase();
+        const termo = pesquisa.value.trim().toLowerCase();
 
         if (!termo) {
             renderizarItens(itens);
@@ -796,16 +656,10 @@ function configurarPesquisa() {
         }
 
         const filtrados = itens.filter(item => {
-            const objeto =
-                String(item.objeto || "").toLowerCase();
+            const objeto = String(item.objeto || "").toLowerCase();
+            const local = String(item.local || "").toLowerCase();
 
-            const local =
-                String(item.local || "").toLowerCase();
-
-            return (
-                objeto.includes(termo) ||
-                local.includes(termo)
-            );
+            return objeto.includes(termo) || local.includes(termo);
         });
 
         renderizarItens(filtrados);
@@ -822,18 +676,13 @@ function abrirModal(id) {
         objeto => String(objeto.id) === String(id)
     );
 
-    if (!item) {
-        return;
-    }
+    if (!item) return;
 
     itemSelecionado = id;
 
-    const modal =
-        document.getElementById("modalConfirmacao");
+    const modal = document.getElementById("modalConfirmacao");
 
-    if (modal) {
-        modal.classList.add("ativo");
-    }
+    if (modal) modal.classList.add("ativo");
 }
 
 
@@ -842,12 +691,9 @@ function abrirModal(id) {
    ========================================================= */
 
 function fecharModal() {
-    const modal =
-        document.getElementById("modalConfirmacao");
+    const modal = document.getElementById("modalConfirmacao");
 
-    if (modal) {
-        modal.classList.remove("ativo");
-    }
+    if (modal) modal.classList.remove("ativo");
 
     itemSelecionado = null;
 }
@@ -860,12 +706,10 @@ window.fecharModal = fecharModal;
    ========================================================= */
 
 async function confirmarRetirada() {
-    if (itemSelecionado === null) {
-        return;
-    }
+    if (itemSelecionado === null) return;
 
-    const botao =
-        document.getElementById("btnConfirmar");
+    const botao = document.getElementById("btnConfirmar");
+    const idItem = itemSelecionado;
 
     if (botao) {
         botao.disabled = true;
@@ -892,50 +736,103 @@ async function confirmarRetirada() {
             );
         }
 
-        const idItem = itemSelecionado;
+        usuarioAlunoId = user.id;
 
-        const {
-            data,
-            error
-        } = await supabase
+        // Verifica se já existe uma solicitação deste aluno
+        // para este objeto antes de tentar inserir novamente.
+
+        const { data: existente, error: erroConsulta } = await supabase
+            .from("solicitacoes")
+            .select("item_id, status, created_at")
+            .eq("item_id", idItem)
+            .eq("aluno_id", user.id)
+            .maybeSingle();
+
+        if (erroConsulta) {
+            console.error("Erro ao consultar solicitação:", erroConsulta);
+        }
+
+        if (existente) {
+            const indice = solicitacoesAluno.findIndex(
+                s => String(s.item_id) === String(idItem)
+            );
+
+            if (indice >= 0) {
+                solicitacoesAluno[indice] = existente;
+            } else {
+                solicitacoesAluno.unshift(existente);
+            }
+
+            fecharModal();
+            renderizarItens(itens);
+
+            mostrarMensagem(
+                "Solicitação já existente",
+                "Sua solicitação já está registrada e aguardando análise da coordenação."
+            );
+
+            return;
+        }
+
+        // Insere sem exigir retorno da linha pelo SELECT.
+        // Isso evita falha quando a política RLS permite inserir,
+        // mas não permite retornar os dados inseridos.
+
+        const { error } = await supabase
             .from("solicitacoes")
             .insert({
                 item_id: idItem,
                 aluno_id: user.id,
                 status: "pendente"
-            })
-            .select("item_id, status, created_at")
-            .single();
+            });
 
         if (error) {
-            if (error.code === "23505") {
-                throw new Error(
-                    "Você já possui uma solicitação para esse objeto."
+            const duplicada =
+                error.code === "23505" ||
+                error.code === "409" ||
+                error.status === 409;
+
+            if (duplicada) {
+                const solicitacaoLocal = {
+                    item_id: idItem,
+                    status: "pendente",
+                    created_at: new Date().toISOString()
+                };
+
+                solicitacoesAluno = solicitacoesAluno.filter(
+                    s => String(s.item_id) !== String(idItem)
                 );
+
+                solicitacoesAluno.unshift(solicitacaoLocal);
+
+                fecharModal();
+                renderizarItens(itens);
+
+                mostrarMensagem(
+                    "Solicitação já registrada",
+                    "O banco já possui uma solicitação para esse objeto. O cartão foi atualizado."
+                );
+
+                return;
             }
 
             throw error;
         }
 
-        solicitacoesAluno.unshift(data);
+        const novaSolicitacao = {
+            item_id: idItem,
+            status: "pendente",
+            created_at: new Date().toISOString()
+        };
+
+        solicitacoesAluno = solicitacoesAluno.filter(
+            s => String(s.item_id) !== String(idItem)
+        );
+
+        solicitacoesAluno.unshift(novaSolicitacao);
 
         fecharModal();
-
-        const pesquisa =
-            document.getElementById("pesquisa");
-
-        const termo = pesquisa
-            ? pesquisa.value.trim().toLowerCase()
-            : "";
-
-        const listaAtualizada = termo
-            ? itens.filter(item =>
-                String(item.objeto || "").toLowerCase().includes(termo) ||
-                String(item.local || "").toLowerCase().includes(termo)
-            )
-            : itens;
-
-        renderizarItens(listaAtualizada);
+        renderizarItens(itens);
 
         mostrarMensagem(
             "Solicitação enviada!",
@@ -943,10 +840,7 @@ async function confirmarRetirada() {
         );
 
     } catch (error) {
-        console.error(
-            "Erro ao solicitar retirada:",
-            error
-        );
+        console.error("Erro ao solicitar retirada:", error);
 
         mostrarMensagem(
             "Não foi possível solicitar",
@@ -986,15 +880,11 @@ window.decidirSolicitacao = async function (
             );
         }
 
-        if (
-            !["aprovado", "recusado"].includes(decisao)
-        ) {
+        if (!["aprovado", "recusado"].includes(decisao)) {
             throw new Error("Decisão inválida.");
         }
 
-        const {
-            error
-        } = await supabase.rpc(
+        const { error } = await supabase.rpc(
             "decidir_solicitacao",
             {
                 p_solicitacao_id: solicitacaoId,
@@ -1002,9 +892,7 @@ window.decidirSolicitacao = async function (
             }
         );
 
-        if (error) {
-            throw error;
-        }
+        if (error) throw error;
 
         mostrarMensagem(
             "Solicitação analisada!",
@@ -1020,10 +908,7 @@ window.decidirSolicitacao = async function (
         }
 
     } catch (error) {
-        console.error(
-            "Erro ao analisar solicitação:",
-            error
-        );
+        console.error("Erro ao analisar solicitação:", error);
 
         mostrarMensagem(
             "Não foi possível concluir",
@@ -1055,25 +940,17 @@ window.alterarStatusPerfil = async function (
             );
         }
 
-        if (
-            !["aprovado", "recusado"].includes(novoStatus)
-        ) {
+        if (!["aprovado", "recusado"].includes(novoStatus)) {
             throw new Error("Status inválido.");
         }
 
-        const {
-            error
-        } = await supabase
+        const { error } = await supabase
             .from("perfis")
-            .update({
-                status: novoStatus
-            })
+            .update({ status: novoStatus })
             .eq("id", alunoId)
             .eq("tipo", "aluno");
 
-        if (error) {
-            throw error;
-        }
+        if (error) throw error;
 
         mostrarMensagem(
             "Cadastro atualizado!",
@@ -1087,10 +964,7 @@ window.alterarStatusPerfil = async function (
         }
 
     } catch (error) {
-        console.error(
-            "Erro ao alterar cadastro:",
-            error
-        );
+        console.error("Erro ao alterar cadastro:", error);
 
         mostrarMensagem(
             "Não foi possível atualizar",
@@ -1106,12 +980,9 @@ window.alterarStatusPerfil = async function (
    ========================================================= */
 
 function configurarModal() {
-    const modal =
-        document.getElementById("modalConfirmacao");
+    const modal = document.getElementById("modalConfirmacao");
 
-    if (!modal) {
-        return;
-    }
+    if (!modal) return;
 
     modal.addEventListener("click", event => {
         if (event.target === modal) {
@@ -1136,26 +1007,19 @@ document.addEventListener("keydown", event => {
    INICIALIZAÇÃO
    ========================================================= */
 
-document.addEventListener(
-    "DOMContentLoaded",
-    () => {
-        configurarPreview();
-        configurarPesquisa();
-        configurarModal();
+document.addEventListener("DOMContentLoaded", () => {
+    configurarPreview();
+    configurarPesquisa();
+    configurarModal();
 
-        const formulario =
-            document.getElementById("formObjeto");
+    const formulario = document.getElementById("formObjeto");
 
-        if (formulario) {
-            formulario.addEventListener(
-                "submit",
-                salvarObjeto
-            );
-        }
-
-        carregarItens();
+    if (formulario) {
+        formulario.addEventListener("submit", salvarObjeto);
     }
-);
+
+    carregarItens();
+});
 
 
 /* =========================================================
