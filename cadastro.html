@@ -1,34 +1,57 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastrar | Achados e Perdidos</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/webp" href="favicon.webp">
 </head>
+
 <body>
 
     <main class="auth-container">
         <section class="auth-card">
+
             <div class="auth-header">
-                <h1>Criar conta</h1>
-                <p>Cadastre-se utilizando seu e-mail institucional de aluno.</p>
+                <h1 id="tituloCadastro">Criar conta de aluno</h1>
+                <p id="descricaoCadastro">
+                    Cadastre-se utilizando seu e-mail institucional.
+                </p>
             </div>
 
             <form id="formCadastro">
+
                 <div class="form-group">
-                    <label for="email">E-mail institucional</label>
+                    <label for="tipoCadastro">Tipo de cadastro</label>
+
+                    <select id="tipoCadastro" required>
+                        <option value="aluno">Aluno</option>
+                        <option value="coordenacao">Solicitar conta de coordenação</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+
                     <input
                         type="email"
                         id="email"
-                        placeholder="seunome@aluno.educacao.sp.gov.br"
+                        placeholder="Digite seu e-mail institucional"
                         required
                     >
+
+                    <small id="avisoEmail">
+                        Alunos devem utilizar @al.educacao.sp.gov.br ou
+                        @aluno.educacao.sp.gov.br.
+                    </small>
                 </div>
 
                 <div class="form-group">
                     <label for="senha">Criar senha</label>
+
                     <input
                         type="password"
                         id="senha"
@@ -40,6 +63,7 @@
 
                 <div class="form-group">
                     <label for="confirmarSenha">Confirmar senha</label>
+
                     <input
                         type="password"
                         id="confirmarSenha"
@@ -49,20 +73,26 @@
                     >
                 </div>
 
-                <button type="submit" id="btnCadastrar">Criar conta</button>
+                <button type="submit" id="btnCadastrar">
+                    Criar conta
+                </button>
+
             </form>
 
             <div class="auth-links">
                 <p>Já possui uma conta?</p>
                 <a href="login.html">Fazer login</a>
+
                 <p style="margin-top: 18px;">
                     <a href="index.html">Voltar ao início</a>
                 </p>
             </div>
+
         </section>
     </main>
 
     <script type="module">
+
         import { createClient } from
         "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
 
@@ -74,16 +104,102 @@
         const form = document.getElementById("formCadastro");
         const botao = document.getElementById("btnCadastrar");
 
+        const tipoCadastro = document.getElementById("tipoCadastro");
+        const emailInput = document.getElementById("email");
+
+        const titulo = document.getElementById("tituloCadastro");
+        const descricao = document.getElementById("descricaoCadastro");
+        const avisoEmail = document.getElementById("avisoEmail");
+
+        const parametros = new URLSearchParams(window.location.search);
+
+        if (parametros.get("tipo") === "coordenacao") {
+            tipoCadastro.value = "coordenacao";
+        } else {
+            tipoCadastro.value = "aluno";
+        }
+
+
+        /* ATUALIZAR FORMULÁRIO */
+
+        function atualizarApresentacao() {
+
+            if (tipoCadastro.value === "coordenacao") {
+
+                titulo.textContent = "Solicitar acesso à coordenação";
+
+                descricao.textContent =
+                    "Preencha seus dados para solicitar uma conta de coordenação.";
+
+                emailInput.placeholder = "Digite seu e-mail";
+
+                avisoEmail.textContent =
+                    "A coordenação pode utilizar Gmail, Outlook, Hotmail ou qualquer outro e-mail válido.";
+
+                botao.textContent = "Enviar solicitação";
+
+            } else {
+
+                titulo.textContent = "Criar conta de aluno";
+
+                descricao.textContent =
+                    "Cadastre-se utilizando seu e-mail institucional.";
+
+                emailInput.placeholder =
+                    "seunome@al.educacao.sp.gov.br";
+
+                avisoEmail.textContent =
+                    "Alunos devem utilizar @al.educacao.sp.gov.br ou @aluno.educacao.sp.gov.br.";
+
+                botao.textContent = "Criar conta";
+
+            }
+
+        }
+
+        tipoCadastro.addEventListener(
+            "change",
+            atualizarApresentacao
+        );
+
+        atualizarApresentacao();
+
+
+        /* ENVIAR CADASTRO */
+
         form.addEventListener("submit", async (event) => {
+
             event.preventDefault();
 
-            const email = document.getElementById("email").value.trim().toLowerCase();
-            const senha = document.getElementById("senha").value;
-            const confirmarSenha = document.getElementById("confirmarSenha").value;
+            const email = emailInput.value.trim().toLowerCase();
 
-            if (!email.endsWith("@aluno.educacao.sp.gov.br")) {
-                alert("Utilize seu e-mail institucional de aluno.");
-                return;
+            const senha = document.getElementById("senha").value;
+
+            const confirmarSenha =
+                document.getElementById("confirmarSenha").value;
+
+            const tipo = tipoCadastro.value;
+
+            if (tipo === "aluno") {
+
+                const dominiosPermitidos = [
+                    "@aluno.educacao.sp.gov.br",
+                    "@al.educacao.sp.gov.br"
+                ];
+
+                const emailPermitido = dominiosPermitidos.some(
+                    dominio => email.endsWith(dominio)
+                );
+
+                if (!emailPermitido) {
+
+                    alert(
+                        "Para criar uma conta de aluno, utilize seu e-mail institucional."
+                    );
+
+                    return;
+                }
+
             }
 
             if (senha.length < 8) {
@@ -97,32 +213,65 @@
             }
 
             botao.disabled = true;
-            botao.textContent = "Cadastrando...";
+
+            botao.textContent = tipo === "coordenacao"
+                ? "Enviando solicitação..."
+                : "Cadastrando...";
 
             try {
+
                 const { error } = await supabase.auth.signUp({
+
                     email,
                     password: senha,
+
                     options: {
+
+                        data: {
+                            tipo: tipo
+                        },
+
                         emailRedirectTo:
                             "https://gavajubis-web.github.io/achados-e-perdidos/"
+
                     }
+
                 });
 
                 if (error) throw error;
 
-                alert(
-                    "Cadastro realizado! Confira seu e-mail para confirmar a conta. Depois, aguarde a aprovação da coordenação."
-                );
+                if (tipo === "coordenacao") {
+
+                    alert(
+                        "Solicitação enviada! Confirme seu e-mail e aguarde a aprovação de uma coordenação já autorizada."
+                    );
+
+                } else {
+
+                    alert(
+                        "Cadastro realizado! Confirme seu e-mail e aguarde a aprovação da coordenação."
+                    );
+
+                }
 
                 window.location.href = "login.html";
 
             } catch (error) {
-                alert(error.message || "Não foi possível realizar o cadastro.");
+
+                console.error(error);
+
+                alert(
+                    error.message ||
+                    "Não foi possível realizar o cadastro."
+                );
+
                 botao.disabled = false;
-                botao.textContent = "Criar conta";
+                atualizarApresentacao();
+
             }
+
         });
+
     </script>
 
 </body>
