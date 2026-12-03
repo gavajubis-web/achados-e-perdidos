@@ -1,6 +1,487 @@
 
 /* =========================================================
-   AUTENTICAÇÃO — LOGIN E CADASTRO
+   ACHADOS E PERDIDOS
+   FOLHA DE ESTILOS PRINCIPAL
+   ========================================================= */
+
+
+/* =========================================================
+   1. VARIÁVEIS E CONFIGURAÇÕES GERAIS
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --verde: #2f5d50;
+    --verde-escuro: #23483e;
+    --verde-claro: #e7f0eb;
+    --verde-suave: #f2f7f3;
+
+    --bege: #f7f5ef;
+    --branco: #ffffff;
+
+    --texto: #303a35;
+    --texto-secundario: #748078;
+
+    --borda: #e2e8e3;
+
+    --sucesso: #31845a;
+    --erro: #c65353;
+    --terracota: #b96b54;
+    --terracota-escuro: #99513e;
+
+    --sombra: 0 8px 25px rgba(35, 72, 62, 0.08);
+    --sombra-hover: 0 12px 30px rgba(35, 72, 62, 0.13);
+
+    --raio: 18px;
+    --raio-pequeno: 11px;
+
+    --largura: 1150px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background: var(--bege);
+    color: var(--texto);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: var(--verde);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--verde-escuro);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container,
+.conteudo,
+main {
+    width: min(var(--largura), 92%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* =========================================================
+   2. CABEÇALHO E NAVEGAÇÃO
+   ========================================================= */
+
+header {
+    background: var(--branco);
+    border-bottom: 1px solid var(--borda);
+    box-shadow: 0 3px 15px rgba(35, 72, 62, 0.04);
+}
+
+header .container,
+header .conteudo {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+header h1,
+header .logo {
+    color: var(--verde);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--texto-secundario);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 13px;
+    border-radius: 9px;
+    transition: 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--verde);
+    background: var(--verde-claro);
+}
+
+
+/* =========================================================
+   3. TÍTULOS E SEÇÕES
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4 {
+    line-height: 1.3;
+    color: var(--texto);
+}
+
+h1 {
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+h2 {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+h3 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+p {
+    color: var(--texto-secundario);
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+.titulo-secao {
+    margin-bottom: 10px;
+    color: var(--verde);
+}
+
+.subtitulo {
+    font-size: 15px;
+    color: var(--texto-secundario);
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   4. ÁREA PRINCIPAL E PÁGINA INICIAL
+   ========================================================= */
+
+main {
+    padding-top: 40px;
+    padding-bottom: 55px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #e7f0eb, #f7f5ef);
+    padding: 65px 45px;
+    border-radius: 24px;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    max-width: 650px;
+    color: var(--verde-escuro);
+    margin-bottom: 17px;
+}
+
+.hero p {
+    max-width: 600px;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero-acoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+
+/* =========================================================
+   5. BOTÕES
+   ========================================================= */
+
+button,
+.btn,
+.botao {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 19px;
+    background: var(--verde);
+    color: var(--branco);
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover,
+.btn:hover,
+.botao:hover {
+    background: var(--verde-escuro);
+    color: var(--branco);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 13px rgba(35, 72, 62, 0.13);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-secundario,
+.botao-secundario {
+    background: var(--verde-claro);
+    color: var(--verde);
+}
+
+.btn-secundario:hover,
+.botao-secundario:hover {
+    background: #d7e6dc;
+    color: var(--verde-escuro);
+}
+
+.btn-perigo {
+    background: var(--terracota);
+}
+
+.btn-perigo:hover {
+    background: var(--terracota-escuro);
+}
+
+
+/* =========================================================
+   6. FORMULÁRIOS E CAMPOS
+   ========================================================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 19px;
+}
+
+label {
+    color: var(--texto);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 45px;
+    padding: 12px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    outline: none;
+    background: var(--branco);
+    color: var(--texto);
+    font-size: 14px;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #a0aaa3;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.10);
+}
+
+input[type="file"] {
+    padding: 10px;
+    background: var(--verde-suave);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    min-height: auto;
+    accent-color: var(--verde);
+}
+
+form button {
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   7. CARTÕES E LISTAGEM DE ITENS
+   ========================================================= */
+
+.card,
+.item-card,
+.item,
+.card-item {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 22px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover,
+.item-card:hover,
+.item:hover,
+.card-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra-hover);
+}
+
+.lista-itens,
+.itens-container,
+.lista-encontrados,
+.lista-perdidos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.item-card h3,
+.item h3,
+.card-item h3 {
+    color: var(--verde);
+    margin-bottom: 9px;
+}
+
+.item-card p,
+.item p,
+.card-item p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.item-card img,
+.item img,
+.card-item img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+
+/* =========================================================
+   8. FILTROS E PESQUISA
+   ========================================================= */
+
+.filtros,
+.area-filtros {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px;
+    margin: 20px 0;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+}
+
+.filtros input,
+.filtros select,
+.area-filtros input,
+.area-filtros select {
+    flex: 1;
+    min-width: 180px;
+}
+
+
+/* =========================================================
+   9. MENSAGENS E ESTADOS
+   ========================================================= */
+
+.mensagem,
+.alerta {
+    padding: 14px 17px;
+    border-radius: 10px;
+    margin: 15px 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.mensagem-sucesso {
+    color: #256748;
+    background: #e3f3e9;
+    border: 1px solid #c8e6d2;
+}
+
+.mensagem-erro {
+    color: #a33e3e;
+    background: #fbe8e8;
+    border: 1px solid #f2cece;
+}
+
+.mensagem-aviso {
+    color: #89631d;
+    background: #fff3d8;
+    border: 1px solid #f2e2b8;
+}
+
+.estado-vazio,
+.empty-state {
+    text-align: center;
+    padding: 45px 20px;
+    background: var(--branco);
+    border: 1px dashed #cbd8ce;
+    border-radius: var(--raio);
+}
+
+.estado-vazio h3,
+.empty-state h3 {
+    color: var(--verde);
+    margin-bottom: 9px;
+}
+
+
+/* =========================================================
+   10. AUTENTICAÇÃO — LOGIN E CADASTRO
    ========================================================= */
 
 .auth-container {
@@ -11,7 +492,8 @@
 .auth-card {
     background: var(--branco);
     padding: 35px;
-    border-radius: var(--raio);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
     box-shadow: var(--sombra);
 }
 
@@ -66,14 +548,22 @@
 }
 
 .auth-option {
-    background: var(--verde-claro);
+    background: var(--verde-suave);
     color: var(--verde);
     padding: 22px 15px;
+    border: 1px solid var(--borda);
     border-radius: 15px;
     text-align: center;
+    transition: 0.2s ease;
+}
+
+.auth-option:hover {
+    background: var(--verde-claro);
+    transform: translateY(-3px);
 }
 
 .auth-option h3 {
+    color: var(--verde);
     margin-bottom: 8px;
 }
 
@@ -85,12 +575,13 @@
 
 
 /* =========================================================
-   PAINEL DA COORDENAÇÃO
+   11. PAINEL DA COORDENAÇÃO
    ========================================================= */
 
 .painel-section {
     background: var(--branco);
     padding: 25px;
+    border: 1px solid var(--borda);
     border-radius: var(--raio);
     box-shadow: var(--sombra);
     margin-bottom: 25px;
@@ -124,6 +615,7 @@
 
 .painel-item-info h3 {
     font-size: 16px;
+    color: var(--texto);
     margin-bottom: 6px;
 }
 
@@ -182,10 +674,76 @@
 
 
 /* =========================================================
-   RESPONSIVIDADE DAS NOVAS TELAS
+   12. RODAPÉ
    ========================================================= */
 
+footer {
+    background: var(--verde-escuro);
+    color: var(--branco);
+    padding: 28px 5%;
+    margin-top: 35px;
+    text-align: center;
+}
+
+footer p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   13. ACESSIBILIDADE E INTERAÇÕES
+   ========================================================= */
+
+:focus-visible {
+    outline: 3px solid rgba(47, 93, 80, 0.35);
+    outline-offset: 3px;
+}
+
+::selection {
+    color: var(--branco);
+    background: var(--verde);
+}
+
+
+/* =========================================================
+   14. RESPONSIVIDADE — TABLETS E CELULARES
+   ========================================================= */
+
+@media (max-width: 800px) {
+    header .container,
+    header .conteudo {
+        padding: 15px 0;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 45px 28px;
+    }
+
+    main {
+        padding-top: 28px;
+    }
+}
+
 @media (max-width: 650px) {
+    h1 {
+        font-size: 27px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .auth-container {
+        margin: 30px auto;
+    }
+
     .auth-card {
         padding: 25px 20px;
     }
@@ -209,5 +767,40 @@
 
     .painel-item-acoes button {
         flex: 1;
+    }
+
+    .lista-itens,
+    .itens-container,
+    .lista-encontrados,
+    .lista-perdidos {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 35px 22px;
+    }
+
+    .hero-acoes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-acoes button,
+    .hero-acoes .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .filtros,
+    .area-filtros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filtros input,
+    .filtros select,
+    .area-filtros input,
+    .area-filtros select {
+        width: 100%;
     }
 }
