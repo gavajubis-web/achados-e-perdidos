@@ -13,10 +13,7 @@
         <header class="painel-header">
             <h1>Painel da Coordenação</h1>
             <p>Gerencie os cadastros de alunos e as solicitações de retirada.</p>
-
-            <button id="btnSair" style="margin-top: 18px;">
-                Sair
-            </button>
+            <button id="btnSair" style="margin-top: 18px;">Sair</button>
         </header>
 
         <section class="painel-section">
@@ -32,7 +29,6 @@
                 <p>Carregando solicitações...</p>
             </div>
         </section>
-
     </main>
 
     <script type="module">
@@ -82,20 +78,18 @@
             listaAlunos.innerHTML = "<p>Carregando...</p>";
 
             const { data, error } = await supabase
-                .from("perfis")
-                .select("id, status, created_at")
-                .eq("tipo", "aluno")
-                .eq("status", "pendente")
-                .order("created_at", { ascending: true });
+                .rpc("listar_alunos_pendentes");
 
             if (error) {
-                listaAlunos.innerHTML = "<p>Erro ao carregar os cadastros.</p>";
-                console.error(error);
+                listaAlunos.innerHTML =
+                    "<p>Erro ao carregar os cadastros.</p>";
+                console.error("Erro ao carregar alunos:", error);
                 return;
             }
 
             if (!data || data.length === 0) {
-                listaAlunos.innerHTML = "<p>Não há cadastros aguardando aprovação.</p>";
+                listaAlunos.innerHTML =
+                    "<p>Não há cadastros aguardando aprovação.</p>";
                 return;
             }
 
@@ -112,7 +106,8 @@
                 titulo.textContent = "Cadastro de aluno";
 
                 const identificador = document.createElement("p");
-                identificador.textContent = "Identificação: " + aluno.id;
+                identificador.textContent =
+                    "E-mail: " + (aluno.email || "E-mail não disponível");
 
                 const status = document.createElement("span");
                 status.className = "status-pendente";
@@ -126,12 +121,16 @@
                 const aprovar = document.createElement("button");
                 aprovar.className = "btn-aprovar";
                 aprovar.textContent = "Aprovar";
-                aprovar.addEventListener("click", () => alterarStatusAluno(aluno.id, "aprovado"));
+                aprovar.addEventListener("click", () =>
+                    alterarStatusAluno(aluno.id, "aprovado")
+                );
 
                 const recusar = document.createElement("button");
                 recusar.className = "btn-recusar";
                 recusar.textContent = "Recusar";
-                recusar.addEventListener("click", () => alterarStatusAluno(aluno.id, "recusado"));
+                recusar.addEventListener("click", () =>
+                    alterarStatusAluno(aluno.id, "recusado")
+                );
 
                 acoes.append(aprovar, recusar);
                 item.append(info, acoes);
@@ -180,13 +179,15 @@
                 .order("created_at", { ascending: true });
 
             if (error) {
-                listaSolicitacoes.innerHTML = "<p>Erro ao carregar as solicitações.</p>";
+                listaSolicitacoes.innerHTML =
+                    "<p>Erro ao carregar as solicitações.</p>";
                 console.error(error);
                 return;
             }
 
             if (!data || data.length === 0) {
-                listaSolicitacoes.innerHTML = "<p>Não há solicitações pendentes.</p>";
+                listaSolicitacoes.innerHTML =
+                    "<p>Não há solicitações pendentes.</p>";
                 return;
             }
 
@@ -200,13 +201,16 @@
                 info.className = "painel-item-info";
 
                 const titulo = document.createElement("h3");
-                titulo.textContent = solicitacao.itens?.objeto || "Item não identificado";
+                titulo.textContent =
+                    solicitacao.itens?.objeto || "Item não identificado";
 
                 const local = document.createElement("p");
-                local.textContent = "Local: " + (solicitacao.itens?.local || "Não informado");
+                local.textContent =
+                    "Local: " + (solicitacao.itens?.local || "Não informado");
 
                 const aluno = document.createElement("p");
-                aluno.textContent = "Identificação do aluno: " + solicitacao.aluno_id;
+                aluno.textContent =
+                    "Identificação do aluno: " + solicitacao.aluno_id;
 
                 const status = document.createElement("span");
                 status.className = "status-pendente";
