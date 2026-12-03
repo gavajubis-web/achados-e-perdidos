@@ -666,7 +666,7 @@ body:has(.painel-section) {
 
 body:has(.painel-section) main {
     width: min(1050px, 92%);
-    padding-top: 45px;
+    padding-top: 18px;
     padding-bottom: 65px;
 }
 
