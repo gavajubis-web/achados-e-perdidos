@@ -26,6 +26,8 @@ const supabase = createClient(
 
 let itens = [];
 let itemSelecionado = null;
+let solicitacoesAluno = [];
+let usuarioAlunoId = null;
 
 
 /* =========================================================
@@ -537,7 +539,7 @@ function escaparHTML(texto) {
 
 
 /* =========================================================
-   CARREGAR OBJETOS DISPONÍVEIS
+   CARREGAR OBJETOS E SOLICITAÇÕES DO ALUNO
    ========================================================= */
 
 async function carregarItens() {
@@ -549,6 +551,37 @@ async function carregarItens() {
     }
 
     try {
+        const {
+            data: { user },
+            error: erroUsuario
+        } = await supabase.auth.getUser();
+
+        if (erroUsuario) {
+            throw erroUsuario;
+        }
+
+        usuarioAlunoId = user ? user.id : null;
+        solicitacoesAluno = [];
+
+        if (usuarioAlunoId) {
+            const {
+                data: solicitacoes,
+                error: erroSolicitacoes
+            } = await supabase
+                .from("solicitacoes")
+                .select("item_id, status, created_at")
+                .eq("aluno_id", usuarioAlunoId)
+                .order("created_at", {
+                    ascending: false
+                });
+
+            if (erroSolicitacoes) {
+                throw erroSolicitacoes;
+            }
+
+            solicitacoesAluno = solicitacoes || [];
+        }
+
         const {
             data,
             error
@@ -650,6 +683,32 @@ function renderizarItens(lista) {
         const objeto = escaparHTML(item.objeto);
         const local = escaparHTML(item.local);
 
+        const solicitacao = solicitacoesAluno.find(
+            s => String(s.item_id) === String(item.id)
+        );
+
+        let textoBotao = "Esse objeto é meu";
+        let textoStatus = "";
+        let classeStatus = "";
+        let botaoDesativado = false;
+
+        if (solicitacao?.status === "pendente") {
+            textoBotao = "Aguardando aprovação";
+            textoStatus =
+                "Sua solicitação foi enviada para a coordenação.";
+            classeStatus = "pendente";
+            botaoDesativado = true;
+        }
+
+        if (solicitacao?.status === "aprovado") {
+            textoBotao =
+                "Aprovado! Retire na coordenação.";
+            textoStatus =
+                "Sua retirada foi aprovada.";
+            classeStatus = "aprovado";
+            botaoDesativado = true;
+        }
+
         card.innerHTML = `
             <img
                 class="item-imagem"
@@ -668,16 +727,40 @@ function renderizarItens(lista) {
                     </span>
                 </div>
 
-                <button class="btn-item">
-                    Esse objeto é meu
+                <button class="btn-item"
+                    ${botaoDesativado ? "disabled" : ""}>
+                    ${textoBotao}
                 </button>
+
+                ${
+                    textoStatus
+                        ? `<p class="status-solicitacao">${textoStatus}</p>`
+                        : ""
+                }
             </div>
         `;
 
         const botao =
             card.querySelector(".btn-item");
 
-        if (botao) {
+        if (classeStatus === "pendente") {
+            card.style.border = "2px solid #d97706";
+            card.style.background = "#fff7ed";
+
+            botao.style.background = "#d97706";
+            botao.style.color = "#ffffff";
+            botao.style.cursor = "not-allowed";
+        }
+
+        if (classeStatus === "aprovado") {
+            card.style.border = "2px solid #2f5d50";
+
+            botao.style.background = "#2f5d50";
+            botao.style.color = "#ffffff";
+            botao.style.cursor = "not-allowed";
+        }
+
+        if (!botaoDesativado) {
             botao.addEventListener("click", () => {
                 abrirModal(item.id);
             });
@@ -809,31 +892,54 @@ async function confirmarRetirada() {
             );
         }
 
+        const idItem = itemSelecionado;
+
         const {
+            data,
             error
         } = await supabase
             .from("solicitacoes")
             .insert({
-                item_id: itemSelecionado,
+                item_id: idItem,
                 aluno_id: user.id,
                 status: "pendente"
-            });
+            })
+            .select("item_id, status, created_at")
+            .single();
 
         if (error) {
             if (error.code === "23505") {
                 throw new Error(
-                    "Já existe uma solicitação pendente para este objeto."
+                    "Você já possui uma solicitação para esse objeto."
                 );
             }
 
             throw error;
         }
 
+        solicitacoesAluno.unshift(data);
+
         fecharModal();
+
+        const pesquisa =
+            document.getElementById("pesquisa");
+
+        const termo = pesquisa
+            ? pesquisa.value.trim().toLowerCase()
+            : "";
+
+        const listaAtualizada = termo
+            ? itens.filter(item =>
+                String(item.objeto || "").toLowerCase().includes(termo) ||
+                String(item.local || "").toLowerCase().includes(termo)
+            )
+            : itens;
+
+        renderizarItens(listaAtualizada);
 
         mostrarMensagem(
             "Solicitação enviada!",
-            "A coordenação precisa aprovar a retirada. O objeto continuará disponível até a aprovação."
+            "A coordenação recebeu sua solicitação. O objeto está aguardando aprovação."
         );
 
     } catch (error) {
@@ -851,7 +957,7 @@ async function confirmarRetirada() {
     } finally {
         if (botao) {
             botao.disabled = false;
-            botao.textContent = "Sim, é meu";
+            botao.textContent = "Enviar solicitação";
         }
     }
 }
