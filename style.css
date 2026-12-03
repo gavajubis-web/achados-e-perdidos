@@ -1485,3 +1485,164 @@ textarea:focus-visible {
     }
 
 }
+
+/* =========================================================
+   RECUPERAÇÃO VISUAL DO MENU PRINCIPAL
+   Perdi algo | Encontrei algo
+   ========================================================= */
+
+body:has(.cards) {
+    background: #f5f2eb;
+    color: #263b32;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+body:has(.cards) .container {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+    padding: 35px 0 60px;
+}
+
+body:has(.cards) .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 55px;
+    padding: 22px 28px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(35, 72, 62, 0.08);
+}
+
+body:has(.cards) .topbar h1,
+body:has(.cards) .topbar h2 {
+    color: #23483e;
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+body:has(.cards) .topbar button,
+body:has(.cards) .topbar a {
+    background: #2f5d50;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 20px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+body:has(.cards) .topbar button:hover,
+body:has(.cards) .topbar a:hover {
+    background: #23483e;
+    transform: translateY(-2px);
+}
+
+body:has(.cards) .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    width: 100%;
+    align-items: stretch;
+}
+
+body:has(.cards) .card {
+    background: #ffffff;
+    border: 1px solid #e8e4da;
+    border-radius: 22px;
+    padding: 38px 32px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(35, 72, 62, 0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+body:has(.cards) .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 32px rgba(35, 72, 62, 0.13);
+}
+
+body:has(.cards) .card h2,
+body:has(.cards) .card h3 {
+    color: #23483e;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 14px;
+}
+
+body:has(.cards) .card p {
+    color: #68756e;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0 0 25px;
+}
+
+body:has(.cards) .card button,
+body:has(.cards) .card a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #2f5d50;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+body:has(.cards) .card button:hover,
+body:has(.cards) .card a:hover {
+    background: #23483e;
+    transform: translateY(-2px);
+}
+
+body:has(.cards) .card:nth-child(2) button,
+body:has(.cards) .card:nth-child(2) a {
+    background: #bd704c;
+}
+
+body:has(.cards) .card:nth-child(2) button:hover,
+body:has(.cards) .card:nth-child(2) a:hover {
+    background: #a85d3b;
+}
+
+@media (max-width: 700px) {
+    body:has(.cards) .container {
+        padding-top: 18px;
+    }
+
+    body:has(.cards) .topbar {
+        padding: 18px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+    }
+
+    body:has(.cards) .topbar h1,
+    body:has(.cards) .topbar h2 {
+        font-size: 20px;
+    }
+
+    body:has(.cards) .cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    body:has(.cards) .card {
+        min-height: 230px;
+        padding: 28px 24px;
+    }
+}
