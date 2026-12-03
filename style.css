@@ -1,355 +1,377 @@
 
 /* =========================================================
-   ACHADOS E PERDIDOS
-   FOLHA DE ESTILOS PRINCIPAL
+   NOVA IDENTIDADE VISUAL — VERDE-FLORESTA E TERRACOTA
    ========================================================= */
+
+:root {
+    --verde: #245443;
+    --verde-escuro: #173c30;
+    --verde-claro: #dcebe1;
+    --verde-suave: #edf4ee;
+
+    --laranja: #d98250;
+    --laranja-escuro: #bd693e;
+    --laranja-claro: #f8e9dc;
+
+    --bege: #f4f1e8;
+    --branco: #fffefa;
+
+    --texto: #293a31;
+    --texto-secundario: #718078;
+
+    --borda: #dfe7df;
+
+    --sombra: 0 12px 35px rgba(23, 60, 48, 0.10);
+    --sombra-hover: 0 16px 38px rgba(23, 60, 48, 0.16);
+
+    --raio: 20px;
+}
 
 
 /* =========================================================
-   1. VARIÁVEIS E CONFIGURAÇÕES GERAIS
+   FUNDO E CENTRALIZAÇÃO
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-:root {
-    --verde: #2f5d50;
-    --verde-escuro: #23483e;
-    --verde-claro: #e7f0eb;
-    --verde-suave: #f2f7f3;
-
-    --bege: #f7f5ef;
-    --branco: #ffffff;
-
-    --texto: #303a35;
-    --texto-secundario: #748078;
-
-    --borda: #e2e8e3;
-
-    --sucesso: #31845a;
-    --erro: #c65353;
-    --terracota: #b96b54;
-    --terracota-escuro: #99513e;
-
-    --sombra: 0 8px 25px rgba(35, 72, 62, 0.08);
-    --sombra-hover: 0 12px 30px rgba(35, 72, 62, 0.13);
-
-    --raio: 18px;
-    --raio-pequeno: 11px;
-
-    --largura: 1150px;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
 body {
-    min-height: 100vh;
-    font-family: 'Inter', sans-serif;
     background: var(--bege);
     color: var(--texto);
-    font-size: 15px;
-    line-height: 1.6;
 }
 
-button,
-input,
-select,
-textarea {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-a {
-    color: var(--verde);
-    text-decoration: none;
-}
-
-a:hover {
-    color: var(--verde-escuro);
-}
-
-img {
-    max-width: 100%;
-    display: block;
+main {
+    width: min(1100px, 90%);
+    margin: 0 auto;
+    padding: 48px 0 65px;
 }
 
 .container,
-.conteudo,
-main {
-    width: min(var(--largura), 92%);
+.conteudo {
     margin-left: auto;
     margin-right: auto;
 }
 
 
 /* =========================================================
-   2. CABEÇALHO E NAVEGAÇÃO
+   PÁGINA INICIAL — DESTAQUE VERDE-FLORESTA
+   ========================================================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 390px;
+    padding: 65px 35px;
+    margin: 0 auto 45px;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at 90% 15%, rgba(217,130,80,0.22), transparent 28%),
+        linear-gradient(135deg, #173c30 0%, #245443 65%, #326b54 100%);
+
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 28px;
+    box-shadow: 0 18px 40px rgba(23,60,48,0.18);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    right: -75px;
+    bottom: -100px;
+    border: 35px solid rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    left: -55px;
+    top: -55px;
+    border: 20px solid rgba(217,130,80,0.15);
+    border-radius: 50%;
+}
+
+.hero h1 {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+    color: #fffefa;
+    font-size: clamp(30px, 5vw, 45px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    color: rgba(255,255,255,0.84);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.hero-acoes {
+    position: relative;
+    z-index: 1;
+    justify-content: center;
+}
+
+.hero-acoes button:first-child,
+.hero-acoes .btn:first-child {
+    background: var(--laranja);
+    color: white;
+}
+
+.hero-acoes button:first-child:hover,
+.hero-acoes .btn:first-child:hover {
+    background: var(--laranja-escuro);
+}
+
+
+/* =========================================================
+   TÍTULOS DAS PÁGINAS
+   ========================================================= */
+
+main > h1,
+main > h2 {
+    text-align: center;
+    color: var(--verde-escuro);
+    margin-bottom: 25px;
+}
+
+.titulo-secao {
+    color: var(--verde);
+    text-align: center;
+    margin-bottom: 13px;
+}
+
+.subtitulo {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 30px;
+}
+
+
+/* =========================================================
+   CABEÇALHO
    ========================================================= */
 
 header {
-    background: var(--branco);
-    border-bottom: 1px solid var(--borda);
-    box-shadow: 0 3px 15px rgba(35, 72, 62, 0.04);
-}
-
-header .container,
-header .conteudo {
-    min-height: 76px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
+    background: var(--verde-escuro);
+    border: none;
+    box-shadow: 0 5px 20px rgba(23,60,48,0.13);
 }
 
 header h1,
 header .logo {
-    color: var(--verde);
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: -0.7px;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+    color: #fffefa;
 }
 
 nav a {
-    color: var(--texto-secundario);
-    font-size: 14px;
-    font-weight: 600;
-    padding: 10px 13px;
-    border-radius: 9px;
-    transition: 0.2s ease;
+    color: rgba(255,255,255,0.82);
 }
 
 nav a:hover,
 nav a.active {
-    color: var(--verde);
-    background: var(--verde-claro);
+    color: white;
+    background: rgba(255,255,255,0.13);
+}
+
+header button {
+    background: var(--laranja);
+}
+
+header button:hover {
+    background: var(--laranja-escuro);
 }
 
 
 /* =========================================================
-   3. TÍTULOS E SEÇÕES
-   ========================================================= */
-
-h1,
-h2,
-h3,
-h4 {
-    line-height: 1.3;
-    color: var(--texto);
-}
-
-h1 {
-    font-size: clamp(27px, 4vw, 38px);
-    font-weight: 800;
-    letter-spacing: -1px;
-}
-
-h2 {
-    font-size: 25px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-}
-
-h3 {
-    font-size: 18px;
-    font-weight: 700;
-}
-
-p {
-    color: var(--texto-secundario);
-}
-
-section {
-    margin-bottom: 30px;
-}
-
-.titulo-secao {
-    margin-bottom: 10px;
-    color: var(--verde);
-}
-
-.subtitulo {
-    font-size: 15px;
-    color: var(--texto-secundario);
-    margin-bottom: 25px;
-}
-
-
-/* =========================================================
-   4. ÁREA PRINCIPAL E PÁGINA INICIAL
-   ========================================================= */
-
-main {
-    padding-top: 40px;
-    padding-bottom: 55px;
-}
-
-.hero {
-    background: linear-gradient(135deg, #e7f0eb, #f7f5ef);
-    padding: 65px 45px;
-    border-radius: 24px;
-    margin-bottom: 35px;
-}
-
-.hero h1 {
-    max-width: 650px;
-    color: var(--verde-escuro);
-    margin-bottom: 17px;
-}
-
-.hero p {
-    max-width: 600px;
-    font-size: 16px;
-    line-height: 1.8;
-    margin-bottom: 25px;
-}
-
-.hero-acoes {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-
-/* =========================================================
-   5. BOTÕES
+   BOTÕES
    ========================================================= */
 
 button,
 .btn,
 .botao {
-    border: none;
-    border-radius: 10px;
-    padding: 12px 19px;
-    background: var(--verde);
-    color: var(--branco);
-    font-size: 14px;
+    border-radius: 12px;
     font-weight: 700;
-    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 3px 9px rgba(23,60,48,0.08);
 }
 
 button:hover,
 .btn:hover,
 .botao:hover {
-    background: var(--verde-escuro);
-    color: var(--branco);
-    transform: translateY(-1px);
-    box-shadow: 0 5px 13px rgba(35, 72, 62, 0.13);
-}
-
-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
+    box-shadow: 0 7px 16px rgba(23,60,48,0.15);
 }
 
 .btn-secundario,
 .botao-secundario {
-    background: var(--verde-claro);
-    color: var(--verde);
+    background: var(--laranja-claro);
+    color: var(--laranja-escuro);
 }
 
 .btn-secundario:hover,
 .botao-secundario:hover {
-    background: #d7e6dc;
+    background: #f1d9c6;
+    color: var(--laranja-escuro);
+}
+
+
+/* =========================================================
+   LOGIN E CADASTRO
+   ========================================================= */
+
+body:has(.auth-container) {
+    background:
+        radial-gradient(circle at 10% 10%, rgba(217,130,80,0.15), transparent 28%),
+        linear-gradient(135deg, #173c30, #245443);
+}
+
+.auth-container {
+    width: min(470px, 92%);
+    margin: 55px auto;
+}
+
+.auth-card {
+    padding: 40px;
+    background: var(--branco);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 24px;
+    box-shadow: 0 22px 55px rgba(0,0,0,0.18);
+}
+
+.auth-header h1,
+.auth-header h2 {
+    color: var(--verde-escuro);
+    font-size: 29px;
+}
+
+.auth-header p {
+    color: var(--texto-secundario);
+}
+
+.auth-card input {
+    background: #fbfcf9;
+}
+
+.auth-card button {
+    min-height: 48px;
+    background: var(--verde);
+    border-radius: 12px;
+}
+
+.auth-card button:hover {
+    background: var(--laranja-escuro);
+}
+
+.auth-option {
+    background: var(--verde-suave);
+    border: 1px solid #d9e6db;
+    border-radius: 17px;
+    padding: 25px 17px;
+}
+
+.auth-option:hover {
+    background: var(--laranja-claro);
+    border-color: #edcfb8;
+}
+
+.auth-option h3 {
     color: var(--verde-escuro);
 }
 
-.btn-perigo {
-    background: var(--terracota);
+.auth-option button,
+.auth-option .btn {
+    background: var(--laranja);
 }
 
-.btn-perigo:hover {
-    background: var(--terracota-escuro);
+.auth-option button:hover,
+.auth-option .btn:hover {
+    background: var(--laranja-escuro);
+}
+
+.auth-links a {
+    color: var(--laranja-escuro);
 }
 
 
 /* =========================================================
-   6. FORMULÁRIOS E CAMPOS
+   PAINEL DA COORDENAÇÃO — CARTÕES INTEGRADOS
    ========================================================= */
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 19px;
-}
-
-label {
-    color: var(--texto);
-    font-size: 13px;
-    font-weight: 700;
-}
-
-input,
-select,
-textarea {
-    width: 100%;
-    min-height: 45px;
-    padding: 12px 14px;
-    border: 1px solid var(--borda);
-    border-radius: 10px;
-    outline: none;
+.painel-section {
     background: var(--branco);
-    color: var(--texto);
-    font-size: 14px;
-    transition: border 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--borda);
+    border-radius: 22px;
+    padding: 30px;
+    margin-top: 22px;
+    box-shadow: var(--sombra);
 }
 
-textarea {
-    min-height: 120px;
-    resize: vertical;
+/* Títulos do painel com aparência integrada */
+body:has(.painel-section) main > h1,
+body:has(.painel-section) main > h2 {
+    background: var(--verde-escuro);
+    color: white;
+    padding: 25px 30px;
+    margin: 0;
+    border-radius: 22px 22px 0 0;
+    text-align: left;
 }
 
-input::placeholder,
-textarea::placeholder {
-    color: #a0aaa3;
+body:has(.painel-section) .painel-section:first-of-type {
+    margin-top: 0;
+    border-radius: 0 0 22px 22px;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-    border-color: var(--verde);
-    box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.10);
+/* Caso existam vários blocos no painel */
+.painel-section h2 {
+    color: var(--verde-escuro);
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--verde-claro);
+    margin-bottom: 22px;
 }
 
-input[type="file"] {
-    padding: 10px;
-    background: var(--verde-suave);
+.painel-item {
+    background: #f8faf7;
+    border: 1px solid #e1e9e0;
+    border-radius: 15px;
+    padding: 20px;
+    transition: 0.2s ease;
 }
 
-input[type="checkbox"],
-input[type="radio"] {
-    width: auto;
-    min-height: auto;
-    accent-color: var(--verde);
+.painel-item:hover {
+    background: #f0f6f0;
+    border-color: #c8d9cc;
+    transform: translateY(-2px);
 }
 
-form button {
-    margin-top: 5px;
+.btn-aprovar {
+    background: var(--verde);
+}
+
+.btn-aprovar:hover {
+    background: #1c6b45;
+}
+
+.btn-recusar {
+    background: var(--laranja);
+}
+
+.btn-recusar:hover {
+    background: var(--laranja-escuro);
 }
 
 
 /* =========================================================
-   7. CARTÕES E LISTAGEM DE ITENS
+   CARTÕES DE ITENS
    ========================================================= */
 
 .card,
@@ -358,449 +380,104 @@ form button {
 .card-item {
     background: var(--branco);
     border: 1px solid var(--borda);
-    border-radius: var(--raio);
-    box-shadow: var(--sombra);
-    padding: 22px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 19px;
+    box-shadow: 0 7px 22px rgba(23,60,48,0.07);
 }
 
 .card:hover,
 .item-card:hover,
 .item:hover,
 .card-item:hover {
-    transform: translateY(-3px);
+    border-color: #c5d9ca;
     box-shadow: var(--sombra-hover);
-}
-
-.lista-itens,
-.itens-container,
-.lista-encontrados,
-.lista-perdidos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-    gap: 22px;
-    margin-top: 25px;
 }
 
 .item-card h3,
 .item h3,
 .card-item h3 {
     color: var(--verde);
-    margin-bottom: 9px;
-}
-
-.item-card p,
-.item p,
-.card-item p {
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.item-card img,
-.item img,
-.card-item img {
-    width: 100%;
-    height: 190px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin-bottom: 15px;
 }
 
 
 /* =========================================================
-   8. FILTROS E PESQUISA
+   FORMULÁRIOS E CAMPOS
+   ========================================================= */
+
+input,
+select,
+textarea {
+    border-radius: 11px;
+    border-color: #dce5dc;
+    background: #fffefa;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--laranja);
+    box-shadow: 0 0 0 3px rgba(217,130,80,0.13);
+}
+
+
+/* =========================================================
+   FILTROS E ÁREAS DE PESQUISA
    ========================================================= */
 
 .filtros,
 .area-filtros {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 18px;
-    margin: 20px 0;
     background: var(--branco);
     border: 1px solid var(--borda);
-    border-radius: var(--raio);
-}
-
-.filtros input,
-.filtros select,
-.area-filtros input,
-.area-filtros select {
-    flex: 1;
-    min-width: 180px;
+    border-radius: 17px;
+    box-shadow: 0 5px 18px rgba(23,60,48,0.05);
 }
 
 
 /* =========================================================
-   9. MENSAGENS E ESTADOS
-   ========================================================= */
-
-.mensagem,
-.alerta {
-    padding: 14px 17px;
-    border-radius: 10px;
-    margin: 15px 0;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.mensagem-sucesso {
-    color: #256748;
-    background: #e3f3e9;
-    border: 1px solid #c8e6d2;
-}
-
-.mensagem-erro {
-    color: #a33e3e;
-    background: #fbe8e8;
-    border: 1px solid #f2cece;
-}
-
-.mensagem-aviso {
-    color: #89631d;
-    background: #fff3d8;
-    border: 1px solid #f2e2b8;
-}
-
-.estado-vazio,
-.empty-state {
-    text-align: center;
-    padding: 45px 20px;
-    background: var(--branco);
-    border: 1px dashed #cbd8ce;
-    border-radius: var(--raio);
-}
-
-.estado-vazio h3,
-.empty-state h3 {
-    color: var(--verde);
-    margin-bottom: 9px;
-}
-
-
-/* =========================================================
-   10. AUTENTICAÇÃO — LOGIN E CADASTRO
-   ========================================================= */
-
-.auth-container {
-    width: min(460px, 92%);
-    margin: 55px auto;
-}
-
-.auth-card {
-    background: var(--branco);
-    padding: 35px;
-    border: 1px solid var(--borda);
-    border-radius: 20px;
-    box-shadow: var(--sombra);
-}
-
-.auth-header {
-    text-align: center;
-    margin-bottom: 28px;
-}
-
-.auth-header h1,
-.auth-header h2 {
-    color: var(--verde);
-    font-size: 27px;
-    margin-bottom: 10px;
-}
-
-.auth-header p {
-    color: var(--texto-secundario);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.auth-card .form-group {
-    margin-bottom: 20px;
-}
-
-.auth-card button {
-    width: 100%;
-}
-
-.auth-links {
-    text-align: center;
-    margin-top: 22px;
-    font-size: 14px;
-    color: var(--texto-secundario);
-}
-
-.auth-links a {
-    color: var(--verde);
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.auth-links a:hover {
-    text-decoration: underline;
-}
-
-.auth-options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-top: 25px;
-}
-
-.auth-option {
-    background: var(--verde-suave);
-    color: var(--verde);
-    padding: 22px 15px;
-    border: 1px solid var(--borda);
-    border-radius: 15px;
-    text-align: center;
-    transition: 0.2s ease;
-}
-
-.auth-option:hover {
-    background: var(--verde-claro);
-    transform: translateY(-3px);
-}
-
-.auth-option h3 {
-    color: var(--verde);
-    margin-bottom: 8px;
-}
-
-.auth-option p {
-    font-size: 13px;
-    line-height: 1.5;
-    margin-bottom: 15px;
-}
-
-
-/* =========================================================
-   11. PAINEL DA COORDENAÇÃO
-   ========================================================= */
-
-.painel-section {
-    background: var(--branco);
-    padding: 25px;
-    border: 1px solid var(--borda);
-    border-radius: var(--raio);
-    box-shadow: var(--sombra);
-    margin-bottom: 25px;
-}
-
-.painel-section h2 {
-    color: var(--verde);
-    margin-bottom: 20px;
-}
-
-.painel-lista {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.painel-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    padding: 18px;
-    border: 1px solid var(--borda);
-    border-radius: 13px;
-    background: #fbfcfb;
-}
-
-.painel-item-info {
-    flex: 1;
-}
-
-.painel-item-info h3 {
-    font-size: 16px;
-    color: var(--texto);
-    margin-bottom: 6px;
-}
-
-.painel-item-info p {
-    font-size: 13px;
-    color: var(--texto-secundario);
-    line-height: 1.5;
-}
-
-.painel-item-acoes {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.btn-aprovar {
-    background: var(--sucesso);
-}
-
-.btn-aprovar:hover {
-    background: #256748;
-}
-
-.btn-recusar {
-    background: var(--terracota);
-}
-
-.btn-recusar:hover {
-    background: var(--terracota-escuro);
-}
-
-.status-pendente {
-    color: #986b20;
-    background: #fff3d8;
-}
-
-.status-aprovado {
-    color: var(--sucesso);
-    background: #e3f3e9;
-}
-
-.status-recusado {
-    color: var(--erro);
-    background: #fbe8e8;
-}
-
-.status-pendente,
-.status-aprovado,
-.status-recusado {
-    display: inline-block;
-    padding: 6px 11px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-
-/* =========================================================
-   12. RODAPÉ
+   RODAPÉ
    ========================================================= */
 
 footer {
     background: var(--verde-escuro);
-    color: var(--branco);
-    padding: 28px 5%;
-    margin-top: 35px;
-    text-align: center;
+    border-top: 4px solid var(--laranja);
+    padding: 35px 5%;
 }
 
 footer p {
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 13px;
+    color: rgba(255,255,255,0.8);
 }
 
 
 /* =========================================================
-   13. ACESSIBILIDADE E INTERAÇÕES
+   RESPONSIVIDADE
    ========================================================= */
 
-:focus-visible {
-    outline: 3px solid rgba(47, 93, 80, 0.35);
-    outline-offset: 3px;
-}
-
-::selection {
-    color: var(--branco);
-    background: var(--verde);
-}
-
-
-/* =========================================================
-   14. RESPONSIVIDADE — TABLETS E CELULARES
-   ========================================================= */
-
-@media (max-width: 800px) {
-    header .container,
-    header .conteudo {
-        padding: 15px 0;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    nav {
-        width: 100%;
+@media (max-width: 650px) {
+    main {
+        width: 92%;
+        padding-top: 30px;
     }
 
     .hero {
-        padding: 45px 28px;
+        min-height: 350px;
+        padding: 42px 22px;
+        border-radius: 21px;
     }
 
-    main {
-        padding-top: 28px;
-    }
-}
-
-@media (max-width: 650px) {
-    h1 {
-        font-size: 27px;
-    }
-
-    h2 {
-        font-size: 22px;
-    }
-
-    .auth-container {
-        margin: 30px auto;
+    .hero h1 {
+        font-size: 30px;
     }
 
     .auth-card {
-        padding: 25px 20px;
-    }
-
-    .auth-options {
-        grid-template-columns: 1fr;
+        padding: 28px 21px;
     }
 
     .painel-section {
-        padding: 18px;
+        padding: 20px;
     }
 
-    .painel-item {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .painel-item-acoes {
-        width: 100%;
-    }
-
-    .painel-item-acoes button {
-        flex: 1;
-    }
-
-    .lista-itens,
-    .itens-container,
-    .lista-encontrados,
-    .lista-perdidos {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        padding: 35px 22px;
-    }
-
-    .hero-acoes {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .hero-acoes button,
-    .hero-acoes .btn {
-        width: 100%;
-        text-align: center;
-    }
-
-    .filtros,
-    .area-filtros {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .filtros input,
-    .filtros select,
-    .area-filtros input,
-    .area-filtros select {
-        width: 100%;
+    body:has(.painel-section) main > h1,
+    body:has(.painel-section) main > h2 {
+        padding: 22px;
+        font-size: 23px;
     }
 }
