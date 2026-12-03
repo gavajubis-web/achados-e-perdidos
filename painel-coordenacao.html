@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel da Coordenação | Achados e Perdidos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <header style="padding: 30px 0;">
+            <h1 style="color: var(--verde);">Painel da Coordenação</h1>
+            <p>Gerencie os cadastros de alunos e as solicitações de retirada.</p>
+
+            <button id="btnSair" style="margin-top: 18px;">
+                Sair
+            </button>
+        </header>
+
+        <section class="painel-section">
+            <h2>Cadastros aguardando aprovação</h2>
+            <div id="listaAlunos" class="painel-lista">
+                <p>Carregando cadastros...</p>
+            </div>
+        </section>
+
+        <section class="painel-section">
+            <h2>Solicitações de retirada</h2>
+            <div id="listaSolicitacoes" class="painel-lista">
+                <p>Carregando solicitações...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module">
+        import { createClient } from
+        "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+        const supabase = createClient(
+            "https://hehvfgiinpskmhivboju.supabase.co",
+            "sb_publishable_Fvrqesmaq-tUImz0J1s8bg_neJymJpH"
+        );
+
+        const listaAlunos = document.getElementById("listaAlunos");
+        const listaSolicitacoes = document.getElementById("listaSolicitacoes");
+
+        async function verificarCoordenacao() {
+            const { data: sessaoData, error: erroSessao } =
+                await supabase.auth.getSession();
+
+            if (erroSessao || !sessaoData.session) {
+                window.location.href = "login.html";
+                return false;
+            }
+
+            const usuario = sessaoData.session.user;
+
+            const { data: perfil, error } = await supabase
+                .from("perfis")
+                .select("tipo, status")
+                .eq("id", usuario.id)
+                .single();
+
+            if (
+                error ||
+                !perfil ||
+                perfil.tipo !== "coordenacao" ||
+                perfil.status !== "aprovado"
+            ) {
+                await supabase.auth.signOut();
+                window.location.href = "login.html";
+                return false;
+            }
+
+            return true;
+        }
+
+        async function carregarAlunos() {
+            listaAlunos.innerHTML = "<p>Carregando...</p>";
+
+            const { data, error } = await supabase
+                .from("perfis")
+                .select("id, status, created_at")
+                .eq("tipo", "aluno")
+                .eq("status", "pendente")
+                .order("created_at", { ascending: true });
+
+            if (error) {
+                listaAlunos.innerHTML = "<p>Erro ao carregar os cadastros.</p>";
+                console.error(error);
+                return;
+            }
+
+            if (!data || data.length === 0) {
+                listaAlunos.innerHTML = "<p>Não há cadastros aguardando aprovação.</p>";
+                return;
+            }
+
+            listaAlunos.innerHTML = "";
+
+            data.forEach((aluno) => {
+                const item = document.createElement("article");
+                item.className = "painel-item";
+
+                const info = document.createElement("div");
+                info.className = "painel-item-info";
+
+                const titulo = document.createElement("h3");
+                titulo.textContent = "Cadastro de aluno";
+
+                const identificador = document.createElement("p");
+                identificador.textContent = "Identificação: " + aluno.id;
+
+                const status = document.createElement("span");
+                status.className = "status-pendente";
+                status.textContent = "Pendente";
+
+                info.append(titulo, identificador, status);
+
+                const acoes = document.createElement("div");
+                acoes.className = "painel-item-acoes";
+
+                const aprovar = document.createElement("button");
+                aprovar.className = "btn-aprovar";
+                aprovar.textContent = "Aprovar";
+                aprovar.addEventListener("click", () => alterarStatusAluno(aluno.id, "aprovado"));
+
+                const recusar = document.createElement("button");
+                recusar.className = "btn-recusar";
+                recusar.textContent = "Recusar";
+                recusar.addEventListener("click", () => alterarStatusAluno(aluno.id, "recusado"));
+
+                acoes.append(aprovar, recusar);
+                item.append(info, acoes);
+                listaAlunos.appendChild(item);
+            });
+        }
+
+        async function alterarStatusAluno(id, novoStatus) {
+            const mensagem = novoStatus === "aprovado"
+                ? "Deseja aprovar este cadastro?"
+                : "Deseja recusar este cadastro?";
+
+            if (!confirm(mensagem)) return;
+
+            const { error } = await supabase
+                .from("perfis")
+                .update({ status: novoStatus })
+                .eq("id", id);
+
+            if (error) {
+                alert("Não foi possível atualizar o cadastro: " + error.message);
+                return;
+            }
+
+            alert("Cadastro atualizado.");
+            await carregarAlunos();
+        }
+
+        async function carregarSolicitacoes() {
+            listaSolicitacoes.innerHTML = "<p>Carregando...</p>";
+
+            const { data, error } = await supabase
+                .from("solicitacoes")
+                .select(`
+                    id,
+                    item_id,
+                    aluno_id,
+                    status,
+                    created_at,
+                    itens (
+                        objeto,
+                        local
+                    )
+                `)
+                .eq("status", "pendente")
+                .order("created_at", { ascending: true });
+
+            if (error) {
+                listaSolicitacoes.innerHTML = "<p>Erro ao carregar as solicitações.</p>";
+                console.error(error);
+                return;
+            }
+
+            if (!data || data.length === 0) {
+                listaSolicitacoes.innerHTML = "<p>Não há solicitações pendentes.</p>";
+                return;
+            }
+
+            listaSolicitacoes.innerHTML = "";
+
+            data.forEach((solicitacao) => {
+                const item = document.createElement("article");
+                item.className = "painel-item";
+
+                const info = document.createElement("div");
+                info.className = "painel-item-info";
+
+                const titulo = document.createElement("h3");
+                titulo.textContent = solicitacao.itens?.objeto || "Item não identificado";
+
+                const local = document.createElement("p");
+                local.textContent = "Local: " + (solicitacao.itens?.local || "Não informado");
+
+                const aluno = document.createElement("p");
+                aluno.textContent = "Identificação do aluno: " + solicitacao.aluno_id;
+
+                const status = document.createElement("span");
+                status.className = "status-pendente";
+                status.textContent = "Aguardando análise";
+
+                info.append(titulo, local, aluno, status);
+
+                const acoes = document.createElement("div");
+                acoes.className = "painel-item-acoes";
+
+                const aprovar = document.createElement("button");
+                aprovar.className = "btn-aprovar";
+                aprovar.textContent = "Aprovar retirada";
+                aprovar.addEventListener("click", () =>
+                    decidirSolicitacao(solicitacao.id, "aprovado")
+                );
+
+                const recusar = document.createElement("button");
+                recusar.className = "btn-recusar";
+                recusar.textContent = "Recusar";
+                recusar.addEventListener("click", () =>
+                    decidirSolicitacao(solicitacao.id, "recusado")
+                );
+
+                acoes.append(aprovar, recusar);
+                item.append(info, acoes);
+                listaSolicitacoes.appendChild(item);
+            });
+        }
+
+        async function decidirSolicitacao(id, decisao) {
+            const mensagem = decisao === "aprovado"
+                ? "Confirma a aprovação da retirada? O item ficará marcado como retirado."
+                : "Confirma a recusa desta solicitação?";
+
+            if (!confirm(mensagem)) return;
+
+            const { error } = await supabase.rpc("decidir_solicitacao", {
+                p_solicitacao_id: id,
+                p_decisao: decisao
+            });
+
+            if (error) {
+                alert("Não foi possível concluir a solicitação: " + error.message);
+                return;
+            }
+
+            alert("Solicitação atualizada.");
+            await carregarSolicitacoes();
+        }
+
+        document.getElementById("btnSair").addEventListener("click", async () => {
+            await supabase.auth.signOut();
+            window.location.href = "index.html";
+        });
+
+        const autorizado = await verificarCoordenacao();
+
+        if (autorizado) {
+            await carregarAlunos();
+            await carregarSolicitacoes();
+        }
+    </script>
+
+</body>
+</html>

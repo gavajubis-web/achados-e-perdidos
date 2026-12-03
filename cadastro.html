@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar | Achados e Perdidos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="auth-container">
+        <section class="auth-card">
+            <div class="auth-header">
+                <h1>Criar conta</h1>
+                <p>Cadastre-se utilizando seu e-mail institucional de aluno.</p>
+            </div>
+
+            <form id="formCadastro">
+                <div class="form-group">
+                    <label for="email">E-mail institucional</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="seunome@aluno.educacao.sp.gov.br"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="senha">Criar senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Mínimo de 8 caracteres"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmarSenha">Confirmar senha</label>
+                    <input
+                        type="password"
+                        id="confirmarSenha"
+                        placeholder="Digite a senha novamente"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="btnCadastrar">Criar conta</button>
+            </form>
+
+            <div class="auth-links">
+                <p>Já possui uma conta?</p>
+                <a href="login.html">Fazer login</a>
+                <p style="margin-top: 18px;">
+                    <a href="index.html">Voltar ao início</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script type="module">
+        import { createClient } from
+        "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+        const supabase = createClient(
+            "https://hehvfgiinpskmhivboju.supabase.co",
+            "sb_publishable_Fvrqesmaq-tUImz0J1s8bg_neJymJpH"
+        );
+
+        const form = document.getElementById("formCadastro");
+        const botao = document.getElementById("btnCadastrar");
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim().toLowerCase();
+            const senha = document.getElementById("senha").value;
+            const confirmarSenha = document.getElementById("confirmarSenha").value;
+
+            if (!email.endsWith("@aluno.educacao.sp.gov.br")) {
+                alert("Utilize seu e-mail institucional de aluno.");
+                return;
+            }
+
+            if (senha.length < 8) {
+                alert("A senha precisa ter pelo menos 8 caracteres.");
+                return;
+            }
+
+            if (senha !== confirmarSenha) {
+                alert("As senhas não são iguais.");
+                return;
+            }
+
+            botao.disabled = true;
+            botao.textContent = "Cadastrando...";
+
+            try {
+                const { error } = await supabase.auth.signUp({
+                    email,
+                    password: senha,
+                    options: {
+                        emailRedirectTo:
+                            "https://gavajubis-web.github.io/achados-e-perdidos/"
+                    }
+                });
+
+                if (error) throw error;
+
+                alert(
+                    "Cadastro realizado! Confira seu e-mail para confirmar a conta. Depois, aguarde a aprovação da coordenação."
+                );
+
+                window.location.href = "login.html";
+
+            } catch (error) {
+                alert(error.message || "Não foi possível realizar o cadastro.");
+                botao.disabled = false;
+                botao.textContent = "Criar conta";
+            }
+        });
+    </script>
+
+</body>
+</html>

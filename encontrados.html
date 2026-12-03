@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -138,9 +139,57 @@
 
     </main>
 
-    <div id="toastContainer" class="toast-container"></div>
+    <div
+        id="toastContainer"
+        class="toast-container"
+    ></div>
 
     <script type="module" src="script.js"></script>
+
+    <script type="module">
+        import {
+            createClient
+        } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+        const supabase = createClient(
+            "https://hehvfgiinpskmhivboju.supabase.co",
+            "sb_publishable_Fvrqesmaq-tUImz0J1s8bg_neJymJpH"
+        );
+
+        async function verificarAcesso() {
+
+            const {
+                data: { user },
+                error: erroUsuario
+            } = await supabase.auth.getUser();
+
+            if (erroUsuario || !user) {
+                window.location.replace("login.html");
+                return;
+            }
+
+            const {
+                data: perfil,
+                error
+            } = await supabase
+                .from("perfis")
+                .select("tipo, status")
+                .eq("id", user.id)
+                .single();
+
+            if (
+                error ||
+                !perfil ||
+                perfil.tipo !== "aluno" ||
+                perfil.status !== "aprovado"
+            ) {
+                await supabase.auth.signOut();
+                window.location.replace("login.html");
+            }
+        }
+
+        verificarAcesso();
+    </script>
 
 </body>
 </html>

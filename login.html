@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | Achados e Perdidos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="auth-container">
+        <section class="auth-card">
+            <div class="auth-header">
+                <h1>Bem-vindo!</h1>
+                <p>Entre na sua conta para acessar o sistema de Achados e Perdidos.</p>
+            </div>
+
+            <form id="formLogin">
+                <div class="form-group">
+                    <label for="tipo">Tipo de acesso</label>
+                    <select id="tipo" required>
+                        <option value="aluno">Aluno</option>
+                        <option value="coordenacao">Coordenação</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail institucional ou autorizado</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Digite seu e-mail"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Digite sua senha"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="btnEntrar">Entrar</button>
+            </form>
+
+            <div class="auth-links">
+                <p>É aluno e ainda não tem conta?</p>
+                <a href="cadastro.html">Criar minha conta</a>
+                <p style="margin-top: 18px;">
+                    <a href="index.html">Voltar ao início</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script type="module">
+        import { createClient } from
+        "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+        const supabase = createClient(
+            "https://hehvfgiinpskmhivboju.supabase.co",
+            "sb_publishable_Fvrqesmaq-tUImz0J1s8bg_neJymJpH"
+        );
+
+        const form = document.getElementById("formLogin");
+        const botao = document.getElementById("btnEntrar");
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const tipoEscolhido = document.getElementById("tipo").value;
+            const email = document.getElementById("email").value.trim();
+            const senha = document.getElementById("senha").value;
+
+            botao.disabled = true;
+            botao.textContent = "Entrando...";
+
+            try {
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email,
+                    password: senha
+                });
+
+                if (error) throw error;
+
+                const usuario = data.user;
+
+                const { data: perfil, error: erroPerfil } = await supabase
+                    .from("perfis")
+                    .select("tipo, status")
+                    .eq("id", usuario.id)
+                    .single();
+
+                if (erroPerfil) throw erroPerfil;
+
+                if (perfil.tipo !== tipoEscolhido) {
+                    await supabase.auth.signOut();
+                    throw new Error("Esse tipo de acesso não corresponde à sua conta.");
+                }
+
+                if (perfil.tipo === "aluno") {
+                    if (perfil.status === "pendente") {
+                        await supabase.auth.signOut();
+                        throw new Error("Seu cadastro ainda está aguardando aprovação da coordenação.");
+                    }
+
+                    if (perfil.status === "recusado") {
+                        await supabase.auth.signOut();
+                        throw new Error("Seu cadastro não foi aprovado. Procure a coordenação.");
+                    }
+
+                    if (perfil.status !== "aprovado") {
+                        await supabase.auth.signOut();
+                        throw new Error("Não foi possível validar seu cadastro.");
+                    }
+
+                    window.location.href = "menu.html";
+                    return;
+                }
+
+                if (perfil.tipo === "coordenacao" && perfil.status === "aprovado") {
+                    window.location.href = "painel-coordenacao.html";
+                    return;
+                }
+
+                await supabase.auth.signOut();
+                throw new Error("Sua conta não possui autorização para acessar a coordenação.");
+
+            } catch (error) {
+                alert(error.message || "Não foi possível entrar.");
+                botao.disabled = false;
+                botao.textContent = "Entrar";
+            }
+        });
+    </script>
+
+</body>
+</html>
