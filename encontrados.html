@@ -4,16 +4,11 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Registrar Objeto | Achados e Perdidos</title>
+    <title>Registrar objeto | Achados e Perdidos</title>
 
     <link rel="stylesheet" href="style.css">
-
     <link rel="icon" type="image/webp" href="favicon.webp">
 </head>
 
@@ -22,173 +17,561 @@
     <main class="container">
 
         <div class="topbar">
-
             <div class="brand">
                 <div class="brand-icon">📦</div>
-                <span>Registrar objeto</span>
+                <span>Registrar objeto encontrado</span>
             </div>
 
             <button onclick="window.location.href='menu.html'">
                 Voltar
             </button>
-
         </div>
 
-        <div class="form-card">
+        <section class="container-header">
+            <h2>Encontrou algum objeto?</h2>
 
-            <div class="container-header">
+            <p class="subtitle">
+                Preencha as informações para ajudar o dono a recuperar seu pertence.
+            </p>
+        </section>
 
-                <h2>Registrar objeto</h2>
-
-                <p class="subtitle">
-                    Preencha as informações abaixo para
-                    cadastrar um objeto encontrado.
-                </p>
-
-            </div>
+        <section class="cadastro-objeto-card">
 
             <form id="formObjeto">
 
-                <div class="form-group">
-
-                    <label for="objeto">
-                        Nome do objeto
-                    </label>
+                <div class="campo-cadastro">
+                    <label for="objeto">Nome do objeto</label>
 
                     <input
                         type="text"
                         id="objeto"
-                        placeholder="Ex.: Lápis azul"
+                        placeholder="Ex.: Garrafa, mochila, estojo..."
                         maxlength="100"
                         required
                     >
-
                 </div>
 
-                <div class="form-group">
-
-                    <label for="local">
-                        Local onde foi encontrado
-                    </label>
+                <div class="campo-cadastro">
+                    <label for="local">Onde encontrou?</label>
 
                     <input
                         type="text"
                         id="local"
-                        placeholder="Ex.: Sala 03"
+                        placeholder="Ex.: Biblioteca, pátio, sala 3..."
                         maxlength="150"
                         required
                     >
-
                 </div>
 
-                <div class="form-group">
+                <div class="campo-cadastro">
 
-                    <label for="imagem">
-                        Foto do objeto
-                    </label>
+                    <label>Foto do objeto</label>
 
-                    <input
-                        type="file"
-                        id="imagem"
-                        accept="image/*"
-                        required
-                    >
+                    <p class="ajuda-foto">
+                        Escolha uma imagem da galeria ou tire uma foto na hora.
+                    </p>
 
-                    <small>
-                        Escolha uma foto clara do objeto.
-                    </small>
+                    <div class="botoes-foto">
 
-                    <div
-                        id="previewContainer"
-                        class="preview-container"
-                    >
-                        <img
-                            id="previewImagem"
-                            alt="Pré-visualização do objeto"
+                        <label for="fotoGaleria" class="botao-foto">
+                            🖼️ Escolher da galeria
+                        </label>
+
+                        <input
+                            type="file"
+                            id="fotoGaleria"
+                            accept="image/*"
+                            hidden
                         >
+
+                        <button
+                            type="button"
+                            id="abrirCamera"
+                            class="botao-foto"
+                        >
+                            📷 Tirar foto
+                        </button>
+
+                    </div>
+
+                    <!-- CÂMERA -->
+
+                    <div id="cameraContainer" class="camera-container" hidden>
+
+                        <video
+                            id="videoCamera"
+                            autoplay
+                            playsinline
+                        ></video>
+
+                        <div class="camera-acoes">
+
+                            <button type="button" id="tirarFoto">
+                                Tirar foto
+                            </button>
+
+                            <button
+                                type="button"
+                                id="fecharCamera"
+                                class="btn-secundario"
+                            >
+                                Fechar câmera
+                            </button>
+
+                        </div>
+
+                        <canvas id="canvasCamera" hidden></canvas>
+
+                    </div>
+
+                    <!-- PRÉVIA DA FOTO -->
+
+                    <div id="previewContainer" class="preview-container" hidden>
+
+                        <img
+                            id="previewFoto"
+                            alt="Prévia da foto do objeto"
+                        >
+
+                        <button
+                            type="button"
+                            id="removerFoto"
+                            class="btn-remover-foto"
+                        >
+                            Remover foto
+                        </button>
+
                     </div>
 
                 </div>
 
-                <div class="form-actions">
+                <button
+                    type="submit"
+                    id="btnCadastrarObjeto"
+                    class="btn-cadastrar-objeto"
+                >
+                    Cadastrar objeto
+                </button>
 
-                    <button
-                        type="button"
-                        class="btn-voltar"
-                        onclick="voltar()"
-                    >
-                        Cancelar
-                    </button>
-
-                    <button
-                        type="submit"
-                        id="btnSalvar"
-                    >
-                        Salvar objeto
-                    </button>
-
-                </div>
+                <p
+                    id="mensagemCadastro"
+                    class="mensagem-cadastro"
+                ></p>
 
             </form>
 
-        </div>
+        </section>
 
         <footer class="footer">
-            Obrigado por ajudar a devolver objetos aos seus donos. 💚
+            Obrigado por ajudar alguém a encontrar seu objeto! 💚
         </footer>
 
     </main>
 
-    <div
-        id="toastContainer"
-        class="toast-container"
-    ></div>
-
-    <script type="module" src="script.js"></script>
-
     <script type="module">
-        import {
-            createClient
-        } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+        import { createClient } from
+            "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
 
         const supabase = createClient(
             "https://hehvfgiinpskmhivboju.supabase.co",
             "sb_publishable_Fvrqesmaq-tUImz0J1s8bg_neJymJpH"
         );
 
+        // ELEMENTOS DO FORMULÁRIO
+
+        const form = document.getElementById("formObjeto");
+
+        const campoObjeto = document.getElementById("objeto");
+        const campoLocal = document.getElementById("local");
+
+        const fotoGaleria = document.getElementById("fotoGaleria");
+
+        const previewContainer = document.getElementById("previewContainer");
+        const previewFoto = document.getElementById("previewFoto");
+
+        const btnCadastrar = document.getElementById("btnCadastrarObjeto");
+        const mensagem = document.getElementById("mensagemCadastro");
+
+        // ELEMENTOS DA CÂMERA
+
+        const abrirCamera = document.getElementById("abrirCamera");
+        const cameraContainer = document.getElementById("cameraContainer");
+        const videoCamera = document.getElementById("videoCamera");
+        const canvasCamera = document.getElementById("canvasCamera");
+
+        let arquivoSelecionado = null;
+        let urlPreview = null;
+        let fluxoCamera = null;
+
+        // MENSAGENS
+
+        function mostrarMensagem(texto, tipo) {
+            mensagem.textContent = texto;
+            mensagem.className = "mensagem-cadastro " + tipo;
+        }
+
+        // VERIFICAR ACESSO
+
         async function verificarAcesso() {
 
             const {
                 data: { user },
-                error: erroUsuario
+                error
             } = await supabase.auth.getUser();
 
-            if (erroUsuario || !user) {
+            if (error || !user) {
                 window.location.replace("login.html");
-                return;
+                return null;
             }
 
-            const {
-                data: perfil,
-                error
-            } = await supabase
+            const { data: perfil, error: erroPerfil } = await supabase
                 .from("perfis")
                 .select("tipo, status")
                 .eq("id", user.id)
                 .single();
 
             if (
-                error ||
+                erroPerfil ||
                 !perfil ||
                 perfil.tipo !== "aluno" ||
                 perfil.status !== "aprovado"
             ) {
                 await supabase.auth.signOut();
                 window.location.replace("login.html");
+                return null;
             }
+
+            return user;
         }
 
+        // MOSTRAR FOTO NA PRÉVIA
+
+        function selecionarFoto(arquivo) {
+
+            if (!arquivo) return;
+
+            if (!arquivo.type.startsWith("image/")) {
+                mostrarMensagem(
+                    "Escolha um arquivo de imagem.",
+                    "erro"
+                );
+                return;
+            }
+
+            if (arquivo.size > 5 * 1024 * 1024) {
+                mostrarMensagem(
+                    "A foto deve ter no máximo 5 MB.",
+                    "erro"
+                );
+                return;
+            }
+
+            arquivoSelecionado = arquivo;
+
+            if (urlPreview) {
+                URL.revokeObjectURL(urlPreview);
+            }
+
+            urlPreview = URL.createObjectURL(arquivo);
+
+            previewFoto.src = urlPreview;
+            previewContainer.hidden = false;
+
+            mostrarMensagem(
+                "Foto selecionada! Agora você pode cadastrar o objeto.",
+                "sucesso"
+            );
+        }
+
+        // ESCOLHER FOTO DA GALERIA
+
+        fotoGaleria.addEventListener("change", () => {
+
+            const arquivo = fotoGaleria.files[0];
+
+            if (arquivo) {
+                selecionarFoto(arquivo);
+            }
+
+        });
+
+        // ABRIR CÂMERA
+
+        abrirCamera.addEventListener("click", async () => {
+
+            try {
+
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    throw new Error("Seu navegador não permite acessar a câmera neste endereço. Abra o site por HTTPS.");
+                }
+
+                mostrarMensagem("", "");
+
+                if (fluxoCamera) {
+                    fecharFluxoCamera();
+                }
+
+                fluxoCamera = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: { ideal: "environment" }
+                    },
+                    audio: false
+                });
+
+                videoCamera.srcObject = fluxoCamera;
+
+                cameraContainer.hidden = false;
+
+                await videoCamera.play();
+
+            } catch (erro) {
+
+                console.error("Erro ao abrir câmera:", erro);
+
+                fecharFluxoCamera();
+
+                mostrarMensagem(
+                    "Não foi possível abrir a câmera. Verifique a permissão do navegador e se o site está em HTTPS.",
+                    "erro"
+                );
+
+            }
+
+        });
+
+        // TIRAR FOTO
+
+        document.getElementById("tirarFoto").addEventListener("click", () => {
+
+            if (!videoCamera.videoWidth || !videoCamera.videoHeight) {
+
+                mostrarMensagem(
+                    "Aguarde a câmera carregar completamente.",
+                    "erro"
+                );
+
+                return;
+            }
+
+            canvasCamera.width = videoCamera.videoWidth;
+            canvasCamera.height = videoCamera.videoHeight;
+
+            const contexto = canvasCamera.getContext("2d");
+
+            contexto.drawImage(
+                videoCamera,
+                0,
+                0,
+                canvasCamera.width,
+                canvasCamera.height
+            );
+
+            canvasCamera.toBlob((blob) => {
+
+                if (!blob) {
+
+                    mostrarMensagem(
+                        "Não foi possível capturar a foto. Tente novamente.",
+                        "erro"
+                    );
+
+                    return;
+                }
+
+                const arquivo = new File(
+                    [blob],
+                    `objeto-${Date.now()}.jpg`,
+                    {
+                        type: "image/jpeg",
+                        lastModified: Date.now()
+                    }
+                );
+
+                fotoGaleria.value = "";
+
+                selecionarFoto(arquivo);
+
+                fecharFluxoCamera();
+
+            }, "image/jpeg", 0.90);
+
+        });
+
+        // FECHAR CÂMERA
+
+        document.getElementById("fecharCamera").addEventListener("click", () => {
+
+            fecharFluxoCamera();
+
+        });
+
+        function fecharFluxoCamera() {
+
+            if (fluxoCamera) {
+
+                fluxoCamera.getTracks().forEach(track => {
+                    track.stop();
+                });
+
+                fluxoCamera = null;
+
+            }
+
+            videoCamera.srcObject = null;
+            cameraContainer.hidden = true;
+
+        }
+
+        // REMOVER FOTO
+
+        document.getElementById("removerFoto").addEventListener("click", () => {
+
+            arquivoSelecionado = null;
+
+            fotoGaleria.value = "";
+
+            previewFoto.removeAttribute("src");
+            previewContainer.hidden = true;
+
+            if (urlPreview) {
+
+                URL.revokeObjectURL(urlPreview);
+                urlPreview = null;
+
+            }
+
+            mostrarMensagem(
+                "Foto removida. Escolha outra imagem.",
+                "info"
+            );
+
+        });
+
+        // CADASTRAR OBJETO NO SUPABASE
+
+        form.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const user = await verificarAcesso();
+
+            if (!user) return;
+
+            const nomeObjeto = campoObjeto.value.trim();
+            const localObjeto = campoLocal.value.trim();
+
+            if (!nomeObjeto || !localObjeto) {
+
+                mostrarMensagem(
+                    "Preencha o nome e o local onde encontrou o objeto.",
+                    "erro"
+                );
+
+                return;
+            }
+
+            if (!arquivoSelecionado) {
+
+                mostrarMensagem(
+                    "Escolha uma foto ou tire uma foto do objeto.",
+                    "erro"
+                );
+
+                return;
+            }
+
+            btnCadastrar.disabled = true;
+            btnCadastrar.textContent = "Enviando...";
+
+            mostrarMensagem(
+                "Cadastrando objeto, aguarde...",
+                "info"
+            );
+
+            try {
+
+                const extensao = "jpg";
+
+                const nomeArquivo =
+                    `${user.id}/${Date.now()}.${extensao}`;
+
+                // ENVIAR FOTO PARA O STORAGE
+
+                const { error: erroUpload } = await supabase
+                    .storage
+                    .from("imagens")
+                    .upload(nomeArquivo, arquivoSelecionado, {
+                        contentType: arquivoSelecionado.type,
+                        upsert: false
+                    });
+
+                if (erroUpload) {
+                    throw erroUpload;
+                }
+
+                // GERAR URL DA FOTO
+
+                const { data: imagemPublica } = supabase
+                    .storage
+                    .from("imagens")
+                    .getPublicUrl(nomeArquivo);
+
+                // SALVAR OBJETO NA TABELA
+
+                const { error: erroCadastro } = await supabase
+                    .from("itens")
+                    .insert({
+                        objeto: nomeObjeto,
+                        local: localObjeto,
+                        imagem: imagemPublica.publicUrl,
+                        status: "disponivel"
+                    });
+
+                if (erroCadastro) {
+                    throw erroCadastro;
+                }
+
+                mostrarMensagem(
+                    "Objeto cadastrado com sucesso! Obrigado pela ajuda. 💚",
+                    "sucesso"
+                );
+
+                form.reset();
+
+                arquivoSelecionado = null;
+
+                previewFoto.removeAttribute("src");
+                previewContainer.hidden = true;
+
+                if (urlPreview) {
+                    URL.revokeObjectURL(urlPreview);
+                    urlPreview = null;
+                }
+
+            } catch (erro) {
+
+                console.error("Erro ao cadastrar objeto:", erro);
+
+                mostrarMensagem(
+                    "Não foi possível cadastrar. Erro: " +
+                    (erro.message || "verifique sua conexão e as permissões do Supabase."),
+                    "erro"
+                );
+
+            } finally {
+
+                btnCadastrar.disabled = false;
+                btnCadastrar.textContent = "Cadastrar objeto";
+
+            }
+
+        });
+
+        // CONFERIR ACESSO AO ABRIR A PÁGINA
+
         verificarAcesso();
+
     </script>
 
 </body>
