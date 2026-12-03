@@ -958,3 +958,18 @@ footer p {
         width: 100%;
     }
 }
+/* CABEÇALHO DO PAINEL DA COORDENAÇÃO */
+.painel-header {
+    background: var(--branco);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 28px;
+    text-align: center;
+    box-shadow: var(--sombra);
+}
+
+.painel-header h1 {
+    color: var(--verde);
+    font-size: 24px;
+    margin: 0 0 8px;
+}
